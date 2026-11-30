@@ -1,9 +1,10 @@
+from __future__ import annotations
+import os
 """
 Servidor web local para el chatbot universitario GeoUrbana.
 Usa únicamente la biblioteca estándar de Python para servir la interfaz y la API REST.
 """
 
-from __future__ import annotations
 
 import argparse
 import json
@@ -230,7 +231,7 @@ class GeoUrbanaHandler(BaseHTTPRequestHandler):
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint no encontrado."})
 
 
-def create_server(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:
+def create_server(host: str = "0.0.0.0", port: int = int (os.environ.get ("port", 8080))) -> ThreadingHTTPServer:
     return ThreadingHTTPServer((host, port), GeoUrbanaHandler)
 
 
@@ -240,7 +241,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000, help="Puerto HTTP (por defecto 8000)")
     args = parser.parse_args()
 
-    server = create_server(args.host, args.port)
+    server = create_server(args.host, int(os.environ.get("port", 8000)))
     env_status = "configurada" if get_env_api_key() else "no configurada (usará modo offline salvo clave en UI)"
     print(f"GeoUrbana iniciado en http://{args.host}:{args.port}")
     print(f"GEMINI_API_KEY en entorno: {env_status}")
