@@ -1,0 +1,4715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1f2e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>GeoUrbana · App Portable de Geografía Urbana</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMWYyZSIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGY3NjZlIiAvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0idXJsKCNiZykiIC8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NjZmJmMSIgc3Ryb2tlLXdpZHRoPSI1IiAvPgogIDxwYXRoIGQ9Ik0zMCA1Mmg2OE0zMCA3Nmg2OE02NCAyOGE0OCA0OCAwIDAgMSAwIDcyTTY0IDI4YTQ4IDQ4IDAgMCAwIDAgNzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NjZmJmMSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KPC9zdmc+Cg==" />
+  <style>
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --sidebar-bg: #0f1f2e;
+  --sidebar-hover: #183047;
+  --sidebar-active: #145350;
+  --sidebar-text: #e2e8f0;
+  --sidebar-muted: #94a3b8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --accent: #0f766e;
+  --accent-soft: #ecfdf5;
+  --accent-border: #99f6e4;
+  --warm: #b45309;
+  --warm-soft: #fffbeb;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 30;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: var(--sidebar-muted);
+}
+
+.sidebar-actions {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tool-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.primary-action-btn,
+.secondary-action-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.primary-action-btn {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.primary-action-btn:hover {
+  background: #0d9488;
+}
+
+.sidebar .secondary-action-btn {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--sidebar-text);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sidebar .secondary-action-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.modal-card .secondary-action-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.modal-card .secondary-action-btn:hover {
+  background: #eef2f7;
+}
+
+.units-section {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 12px;
+}
+
+.section-label {
+  margin: 0 6px 10px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sidebar-muted);
+}
+
+.units-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.unit-group {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.unit-card {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--sidebar-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.unit-card:hover {
+  background: var(--sidebar-hover);
+}
+
+.unit-card.is-selected {
+  background: var(--sidebar-active);
+  border-color: rgba(153, 246, 228, 0.35);
+}
+
+.unit-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.unit-chevron {
+  font-size: 0.72rem;
+  color: var(--sidebar-muted);
+  transition: transform 0.15s ease;
+}
+
+.unit-group.is-expanded .unit-chevron {
+  transform: rotate(90deg);
+}
+
+.unit-title {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.unit-desc {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--sidebar-muted);
+}
+
+.subtopics-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 6px 8px 12px;
+  margin-top: 2px;
+  border-left: 2px solid rgba(153, 246, 228, 0.25);
+  margin-left: 10px;
+}
+
+.subtopics-drawer[hidden] {
+  display: none;
+}
+
+.subtopic-btn {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.subtopic-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.unit-quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.unit-mini-btn {
+  background: rgba(15, 118, 110, 0.28);
+  border: 1px solid rgba(153, 246, 228, 0.25);
+  color: #ccfbf1;
+  border-radius: 7px;
+  padding: 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unit-mini-btn:hover {
+  background: rgba(15, 118, 110, 0.5);
+}
+
+.sidebar-footer {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.settings-trigger {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sidebar-text);
+  font-size: 0.84rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.settings-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Main workspace */
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  background:
+    linear-gradient(to right, rgba(15, 118, 110, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.03) 1px, transparent 1px),
+    var(--bg);
+  background-size: 32px 32px;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.course-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.score-pill {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d97706;
+}
+
+.mode-pill.is-gemini .status-dot {
+  background: #10b981;
+}
+
+.mode-pill.is-offline .status-dot {
+  background: #d97706;
+}
+
+/* Messages Viewport */
+.messages-viewport {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 16px 24px;
+}
+
+.welcome-card {
+  max-width: 820px;
+  margin: 6px auto 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.welcome-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.welcome-card h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.38rem;
+}
+
+.welcome-card p {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  font-size: 0.94rem;
+}
+
+.starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.starter-chip {
+  text-align: left;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.starter-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.starter-chip strong {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.starter-chip span {
+  font-size: 0.81rem;
+  color: var(--text);
+}
+
+.welcome-syllabus-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.messages-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msg-row.is-user {
+  align-items: flex-end;
+}
+
+.msg-row.is-assistant {
+  align-items: flex-start;
+}
+
+.msg-bubble {
+  max-width: 88%;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-sm);
+  word-wrap: break-word;
+}
+
+.msg-row.is-user .msg-bubble {
+  background: #0f1f2e;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-row.is-assistant .msg-bubble {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+
+.source-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.source-tag.is-offline {
+  background: var(--warm-soft);
+  color: var(--warm);
+  border-color: #fde68a;
+}
+
+.msg-bubble h3,
+.msg-bubble h4 {
+  margin: 10px 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #0f172a;
+}
+
+.msg-bubble h3:first-child,
+.msg-bubble h4:first-child {
+  margin-top: 0;
+}
+
+.msg-bubble p {
+  margin: 0 0 10px;
+}
+
+.msg-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.msg-bubble ul,
+.msg-bubble ol {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+
+.msg-bubble li {
+  margin-bottom: 5px;
+}
+
+.msg-bubble blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.msg-bubble hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+
+.msg-bubble code {
+  background: #f1f5f9;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+.followup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 92%;
+}
+
+.followup-btn {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.followup-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Quiz Cards & Interactive Studio */
+.quiz-card {
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-topic {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.quiz-question {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz-option.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 600;
+}
+
+.quiz-option.is-wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #7f1d1d;
+}
+
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.quiz-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quiz-author {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.quiz-studio-card {
+  max-width: 740px;
+}
+
+.quiz-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quiz-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.text-link-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.text-link-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.quiz-source-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.quiz-setup-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.segmented-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.quiz-hud {
+  margin-bottom: 16px;
+}
+
+.quiz-hud-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.hud-chip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  transition: width 0.25s ease;
+}
+
+.quiz-type-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eef2ff;
+  color: #3730a3;
+  margin-left: 8px;
+}
+
+.tf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tf-option {
+  text-align: center;
+  padding: 16px 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.matching-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.matching-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.match-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.match-item:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.match-item.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+}
+
+.match-item.is-paired {
+  background: #f0fdfa;
+  border-color: #5eead4;
+}
+
+.match-item.is-correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.match-item.is-wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #7f1d1d;
+}
+
+.match-badge {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.quiz-hint-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hint-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warm-soft);
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.quiz-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz-results-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.score-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.quiz-results-hero h4 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.quiz-results-hero p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.topic-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.topic-stat-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.topic-stat-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.topic-stat-fill {
+  height: 100%;
+  background: #0f766e;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.review-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.83rem;
+}
+
+.review-item.is-wrong {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+.review-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Composer */
+.composer-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px calc(10px + env(safe-area-inset-bottom));
+}
+
+.composer-form {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.composer-form textarea {
+  flex: 1;
+  resize: none;
+  max-height: 140px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--surface-alt);
+}
+
+.composer-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.send-btn {
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #0d9488;
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.composer-hint {
+  max-width: 820px;
+  margin: 6px auto 0;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+kbd {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  z-index: 60;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-card.modal-wide {
+  max-width: 700px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-search,
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.94rem;
+  margin-bottom: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field-help,
+.settings-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.88rem;
+  margin: 10px 0 18px;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.glossary-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.glossary-item h4 {
+  margin: 0 0 3px;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.glossary-author {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--warm);
+  margin-bottom: 6px;
+}
+
+.glossary-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sidebar .icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 2px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: pulse 1.1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-only {
+    display: grid;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(86vw, 310px);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 25;
+  }
+
+  .sidebar-backdrop[hidden] {
+    display: none;
+  }
+
+  .course-subtitle,
+  .composer-hint {
+    display: none;
+  }
+
+  .composer-form textarea,
+  .modal-search,
+  .modal-input {
+    font-size: 16px;
+  }
+
+  .starter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .msg-bubble {
+    max-width: 96%;
+  }
+}
+
+@media (max-width: 640px) {
+  .quiz-setup-row,
+  .tf-grid,
+  .matching-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .mode-pill {
+    max-width: 145px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Temario y herramientas">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </div>
+          <div>
+            <h1>GeoUrbana</h1>
+            <p>App Portable · Android &amp; Windows</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="close-sidebar-btn" aria-label="Cerrar menú">✕</button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="primary-action-btn" id="new-chat-btn">
+          <span>＋ Nueva conversación</span>
+        </button>
+        <div class="tool-btn-row">
+          <button type="button" class="secondary-action-btn" id="quiz-btn">
+            <span>📝 Mini-test</span>
+          </button>
+          <button type="button" class="secondary-action-btn" id="glossary-btn">
+            <span>📖 Glosario</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="units-section">
+        <h2 class="section-label">Programa de la Asignatura</h2>
+        <nav class="units-list" id="units-list" aria-label="Unidades temáticas"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="settings-trigger" id="open-settings-btn">
+          <span>⚙️ Configurar Gemini / Modo</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <main class="chat-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="open-sidebar-btn" aria-label="Abrir temario">☰</button>
+          <div>
+            <h2 class="course-title">Geografía Urbana · Nivel Universitario</h2>
+            <p class="course-subtitle">Teoría espacial, morfología, economía urbana, SIG y políticas</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="score-pill" id="score-pill" title="Abrir Mini-Test Interactivo">
+            Test: <strong id="quiz-score">0/0</strong>
+          </div>
+          <button type="button" class="mode-pill" id="mode-pill" title="Estado del motor de respuesta">
+            <span class="status-dot"></span>
+            <span id="mode-label">Modo Académico Offline</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="messages-viewport" id="messages-viewport" aria-live="polite">
+        <div class="welcome-card" id="welcome-card">
+          <div class="welcome-badge">App Portable Offline · Temas 1 al 8</div>
+          <h3>Tutor Universitario de Geografía Urbana</h3>
+          <p>
+            Funciona directamente en cualquier navegador de Android o Windows sin instalar nada. Explora los 8 temas en el menú, consulta el glosario o practica con los mini-tests interactivos.
+          </p>
+          <div class="starter-grid" id="starter-grid">
+            <button type="button" class="starter-chip" data-unit-id="tema-2" data-prompt="Describe las tipologías principales del plano urbano (ortogonal o en damero, radiocéntrico, irregular, lineal y mixto) con ejemplos.">
+              <strong>Tema 2 · El Sistema Urbano</strong>
+              <span>Morfología y tipologías del plano urbano</span>
+            </button>
+            <button type="button" class="starter-chip" data-unit-id="tema-3" data-prompt="¿Cómo se determina cuantitativamente la función urbana? Explica la teoría de la base económica y los índices de especialización.">
+              <strong>Tema 3 · La Función Urbana</strong>
+              <span>Base económica, PEA y clasificación funcional</span>
+            </button>
+            <button type="button" class="starter-chip" data-unit-id="tema-7" data-prompt="Detalla los instrumentos de planificación urbana en Venezuela: POU, PDUL, esquemas de ordenamiento sumario y su marco legal (LOOT y LOOU).">
+              <strong>Tema 7 · Ordenación y Políticas</strong>
+              <span>LOOT, LOOU, POU, PDUL y políticas en Venezuela</span>
+            </button>
+            <button type="button" class="starter-chip" data-unit-id="tema-8" data-prompt="Realiza un análisis comparativo entre ciudad compacta versus ciudad dispersa y explica la geografía de la percepción de Kevin Lynch.">
+              <strong>Tema 8 · Sostenibilidad y Percepción</strong>
+              <span>Ciudad compacta vs. dispersa y mapas mentales</span>
+            </button>
+          </div>
+          <div class="welcome-syllabus-bar">
+            <span>Practica con preguntas mixtas, pistas y diagnóstico por tema:</span>
+            <button type="button" class="followup-btn" id="welcome-quiz-btn">📝 Abrir Mini-Test Interactivo</button>
+          </div>
+        </div>
+
+        <div class="messages-list" id="messages-list"></div>
+      </section>
+
+      <footer class="composer-bar">
+        <form class="composer-form" id="composer-form">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Escribe una duda teórica, compara autores o pide un caso de estudio..."
+            aria-label="Mensaje para el tutor de Geografía Urbana"
+          ></textarea>
+          <button type="submit" class="send-btn" id="send-btn" aria-label="Enviar mensaje">
+            <span>Enviar</span>
+          </button>
+        </form>
+        <p class="composer-hint">
+          <kbd>Enter</kbd> para enviar · <kbd>Shift + Enter</kbd> nueva línea · Funciona offline sin servidor en Android y Windows.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal de Mini-Test Interactivo -->
+  <div class="modal-overlay" id="quiz-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-card modal-wide quiz-studio-card">
+      <div class="modal-header">
+        <div class="quiz-modal-title-wrap">
+          <h3 id="quiz-modal-title">Mini-Test Interactivo de Geografía Urbana</h3>
+          <span class="quiz-source-badge" id="quiz-studio-source" hidden>Banco universitario</span>
+        </div>
+        <div class="quiz-header-actions">
+          <button type="button" class="text-link-btn" id="quiz-reconfig-btn" hidden>⚙ Configurar</button>
+          <button type="button" class="icon-btn" data-close-modal="quiz-modal" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="quiz-studio-body">
+        <div id="quiz-setup-view" class="quiz-setup-view">
+          <p class="settings-desc">
+            Configura tu práctica interactiva con preguntas de opción múltiple, verdadero/falso y emparejamiento de conceptos.
+          </p>
+
+          <label class="field-label" for="quiz-topic-select">Alcance del cuestionario</label>
+          <select id="quiz-topic-select" class="modal-input">
+            <option value="">Todo el programa (Temas 1 al 8)</option>
+          </select>
+
+          <div class="quiz-setup-row">
+            <div>
+              <span class="field-label">Número de preguntas</span>
+              <div class="segmented-group" id="quiz-count-group">
+                <button type="button" class="seg-btn" data-count="3">3 (Rápido)</button>
+                <button type="button" class="seg-btn is-active" data-count="5">5 (Estándar)</button>
+                <button type="button" class="seg-btn" data-count="8">8 (Completo)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Formato de preguntas</span>
+              <div class="segmented-group" id="quiz-format-group">
+                <button type="button" class="seg-btn is-active" data-only-mc="false">Mixto interactivo</button>
+                <button type="button" class="seg-btn" data-only-mc="true">Solo opción múltiple</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="quiz-hints-checkbox" checked />
+            <span>Habilitar botón de pistas conceptuales (Modo Práctica)</span>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="primary-action-btn" id="start-quiz-session-btn">🚀 Comenzar Mini-Test</button>
+          </div>
+        </div>
+
+        <div id="quiz-active-view" hidden>
+          <div class="quiz-hud">
+            <div class="quiz-hud-stats">
+              <span id="quiz-progress-text">Pregunta 1 de 5</span>
+              <span class="hud-chip" id="quiz-streak-chip" title="Racha actual">🔥 Racha: 0</span>
+              <span class="hud-chip" id="quiz-correct-chip" title="Aciertos">✓ 0</span>
+              <span class="hud-chip" id="quiz-timer-chip" title="Tiempo transcurrido">⏱ 00:00</span>
+            </div>
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="quiz-stage" id="quiz-stage"></div>
+        </div>
+
+        <div id="quiz-results-view" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Glosario -->
+  <div class="modal-overlay" id="glossary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="glossary-title">Glosario Crítico de Geografía Urbana</h3>
+        <button type="button" class="icon-btn" data-close-modal="glossary-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input
+          type="search"
+          id="glossary-search"
+          class="modal-search"
+          placeholder="Buscar concepto o autor (ej. Lefebvre, Christaller, PDUL...)"
+        />
+        <div class="glossary-list" id="glossary-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Configuración -->
+  <div class="modal-overlay" id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settings-title">Configuración · App Portable</h3>
+        <button type="button" class="icon-btn" data-close-modal="settings-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="settings-desc" id="server-status-info">
+          Modo portable 100% en navegador (sin servidor). Funciona offline en Android y Windows con los 8 temas, glosario y 29 preguntas interactivas.
+        </p>
+
+        <label class="field-label" for="api-key-input">Clave API de Gemini opcional (solo si tienes internet y deseas IA abierta)</label>
+        <input
+          type="password"
+          id="api-key-input"
+          class="modal-input"
+          placeholder="AIza... (opcional)"
+          autocomplete="off"
+        />
+        <p class="field-help">No se guarda en disco ni en archivos; solo permanece en la memoria de esta pestaña.</p>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="force-offline-checkbox" />
+          <span>Forzar Modo Académico Offline (sin llamadas externas)</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-action-btn" id="clear-key-btn">Limpiar clave</button>
+          <button type="button" class="primary-action-btn" id="save-settings-btn">Guardar ajustes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * Base de conocimiento académica y motor de respuesta/evaluación offline para GeoUrbana Portable.
+ * Generado automáticamente desde knowledge_base.py.
+ */
+(function (global) {
+  "use strict";
+
+  const CURRICULUM_UNITS = [
+  {
+    "id": "tema-1",
+    "code": "TEMA 1",
+    "title": "Tema 1: Visión General de la Geografía Urbana",
+    "short_title": "Visión General",
+    "description": "Objeto de estudio, dicotomía urbano/rural, conceptos básicos y enfoque geográfico.",
+    "starter_prompt": "Desarrolla el Tema 1: visión panorámica de la Geografía Urbana, el concepto de lo urbano frente a lo rural y la visión geográfica del fenómeno urbano.",
+    "keywords": [
+      "tema 1",
+      "vision general",
+      "urbano rural",
+      "dicotomia",
+      "continuo urbano rural",
+      "concepto de lo urbano",
+      "fenomeno urbano",
+      "sitio",
+      "situacion",
+      "posicion",
+      "ciudad",
+      "aglomeracion",
+      "tasa de urbanizacion",
+      "geografia urbana",
+      "capel",
+      "wirth"
+    ],
+    "subtopics": [
+      {
+        "id": "t1-vision-panoramica",
+        "title": "Visión panorámica de la Geografía Urbana",
+        "prompt": "Explica la visión panorámica de la Geografía Urbana: su objeto de estudio, evolución de enfoques y preguntas centrales.",
+        "keywords": [
+          "vision panoramica",
+          "evolucion",
+          "objeto de estudio",
+          "enfoques",
+          "historia geografia urbana"
+        ],
+        "content": "#### Visión panorámica de la Geografía Urbana\nLa **Geografía Urbana** es la rama de la geografía humana dedicada al estudio espacial de las ciudades, tanto en su **organización interna** (morfología, usos del suelo, segregación, estructura social) como en su **articulación externa** (redes y sistemas de ciudades). A lo largo del siglo XX y XXI transitó desde enfoques descriptivos del sitio y el plano, pasando por la ecología urbana (Escuela de Chicago) y el neopositivismo cuantitativo (modelos espaciales), hacia la geografía radical/crítica (economía política del espacio) y los estudios contemporáneos sobre sostenibilidad, percepción y tecnologías geoespaciales."
+      },
+      {
+        "id": "t1-concepto-urbano",
+        "title": "El concepto de lo urbano (urbano/rural)",
+        "prompt": "Analiza el concepto de lo urbano y los criterios para diferenciar lo urbano de lo rural.",
+        "keywords": [
+          "urbano rural",
+          "concepto de lo urbano",
+          "criterios",
+          "densidad",
+          "continuo",
+          "rururbano",
+          "louis wirth"
+        ],
+        "content": "#### El concepto de lo urbano (urbano/rural)\nDefinir lo **urbano** frente a lo **rural** no responde a un umbral universal único, sino a la combinación de criterios:\n- **Criterios estadístico-demográficos:** Volumen mínimo de población y densidad (varía según cada país; en Venezuela el INE suele considerar centros poblados urbanos a partir de 2.500 habitantes con funciones no agrícolas, aunque con matices censales).\n- **Criterios morfológicos y de infraestructura:** Continuidad edificada, trazado viario y dotación de servicios.\n- **Criterios funcionales y socioeconómicos:** Predominio de actividades secundarias, terciarias y cuaternarias frente al sector primario.\n- **Criterio sociológico (Louis Wirth, 1938):** El urbanismo como modo de vida caracterizado por tamaño, densidad y heterogeneidad social. Hoy la frontera rígida cede paso a la noción de **continuo urbano-rural** y espacios **rururbanos o periurbanos**."
+      },
+      {
+        "id": "t1-conceptos-basicos",
+        "title": "Conceptos básicos asociados al fenómeno urbano",
+        "prompt": "Define los conceptos básicos asociados al fenómeno urbano: ciudad, urbanización, tasa de urbanización, sitio y posición.",
+        "keywords": [
+          "conceptos basicos",
+          "sitio",
+          "posicion",
+          "emplazamiento",
+          "tasa de urbanizacion",
+          "aglomeracion"
+        ],
+        "content": "#### Conceptos básicos asociados al fenómeno urbano\n- **Emplazamiento o sitio:** Características físicas concretas sobre las que se asienta la ciudad (relieve, valle, terraza fluvial, bahía, pendiente).\n- **Situación o posición geográfica:** Localización relativa respecto a rutas comerciales, recursos, fronteras y otros centros poblados; explica el potencial histórico de crecimiento.\n- **Urbanización y tasa de urbanización:** Proceso de concentración creciente de población en ciudades y porcentaje de población urbana respecto al total nacional.\n- **Aglomeración urbana y área urbana:** Mancha construida continua que puede rebasar el límite político-administrativo original."
+      },
+      {
+        "id": "t1-vision-geografica",
+        "title": "Visión geográfica del fenómeno urbano",
+        "prompt": "¿Qué aporta específicamente la visión geográfica al estudio del fenómeno urbano frente a otras disciplinas?",
+        "keywords": [
+          "vision geografica",
+          "espacio",
+          "escala",
+          "territorio",
+          "multiescalar",
+          "interdisciplinar"
+        ],
+        "content": "#### Visión geográfica del fenómeno urbano\nMientras la sociología estudia la interacción social o la arquitectura el diseño edilicio, la **mirada geográfica** aporta cuatro pilares:\n1. **Espacialidad y localización:** Explica el *dónde* y el *por qué allí* de los fenómenos urbanos.\n2. **Análisis multiescalar:** Conecta la escala micro (calle, barrio), meso (ciudad, área metropolitana) y macro (sistema nacional y red global).\n3. **Relación sociedad–naturaleza:** Evalúa cómo el medio físico condiciona la expansión y cómo la ciudad transforma el soporte natural.\n4. **Síntesis territorial y cartográfica:** Representa y modela patrones espaciales para fundamentar la ordenación territorial."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Sitio y situación en Caracas vs. Maracaibo:**\nEl **sitio** de Caracas (valle tectónico estrecho rodeado por el Ávila) impuso restricciones topográficas severas que incentivaron densificación vertical y ocupación de laderas, mientras su **situación** estratégica centro-norte costera consolidó su primacía político-administrativa. En contraste, **Maracaibo** aprovechó una situación portuaria lacustre clave para el circuito petrolero del occidente venezolano.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Por qué los umbrales puramente numéricos (como 2.500 habitantes) resultan insuficientes para delimitar lo urbano frente a lo rural en regiones metropolitanas contemporáneas?"
+  },
+  {
+    "id": "tema-2",
+    "code": "TEMA 2",
+    "title": "Tema 2: El Sistema Urbano",
+    "short_title": "El Sistema Urbano",
+    "description": "Crecimiento urbano, estructura interna, morfología urbana y tipologías del plano urbano.",
+    "starter_prompt": "Desarrolla el Tema 2: crecimiento urbano, estructura urbana, morfología y tipos de plano urbano.",
+    "keywords": [
+      "tema 2",
+      "sistema urbano",
+      "crecimiento urbano",
+      "estructura urbana",
+      "morfologia urbana",
+      "plano urbano",
+      "damero",
+      "ortogonal",
+      "radiocentrico",
+      "irregular",
+      "lineal",
+      "burgess",
+      "hoyt",
+      "harris",
+      "ullman",
+      "parcelario",
+      "trama",
+      "edificacion",
+      "usos del suelo"
+    ],
+    "subtopics": [
+      {
+        "id": "t2-crecimiento-urbano",
+        "title": "El crecimiento urbano",
+        "prompt": "Explica el crecimiento urbano: factores demográficos, expansión física, crecimiento natural y migración.",
+        "keywords": [
+          "crecimiento urbano",
+          "expansion",
+          "crecimiento natural",
+          "migracion",
+          "rural urbano"
+        ],
+        "content": "#### El crecimiento urbano\nEl crecimiento urbano combina dos dimensiones complementarias:\n- **Crecimiento demográfico urbano:** Resultado del saldo vegetativo (natalidad menos mortalidad) y del saldo migratorio (migración campo-ciudad, interurbana e internacional).\n- **Crecimiento físico-espacial:** Expansión de la superficie edificada mediante extensión periférica continua, relleno de vacíos intersticiales, crecimiento en salto (*leapfrog*) o densificación en altura."
+      },
+      {
+        "id": "t2-estructura-urbana",
+        "title": "Estructura urbana",
+        "prompt": "Explica qué es la estructura urbana y los principales modelos de organización interna (Burgess, Hoyt, Harris-Ullman y latinoamericano).",
+        "keywords": [
+          "estructura urbana",
+          "usos del suelo",
+          "burgess",
+          "hoyt",
+          "harris",
+          "ullman",
+          "cbd",
+          "modelo latinoamericano"
+        ],
+        "content": "#### Estructura urbana\nRefiere a la **organización funcional e interna** de la ciudad y la distribución de sus usos del suelo (residencial, comercial, industrial, institucional, recreativo). Sus principales interpretaciones teóricas son:\n- **Anillos concéntricos (Burgess, 1925):** Gradiente desde el CBD hacia zonas de transición y coronas residenciales según capacidad de pago.\n- **Sectores (Hoyt, 1939):** Cuñas de desarrollo guiadas por ejes de transporte y amenidades ambientales.\n- **Núcleos múltiples (Harris y Ullman, 1945):** Varios subcentros especializados por economías de aglomeración.\n- **Ciudad latinoamericana (Griffin-Ford / Bähr-Mertins / Borsdorf):** Combina un centro histórico-comercial, una espina dorsal de altos ingresos y periferias heterogéneas."
+      },
+      {
+        "id": "t2-morfologia-urbana",
+        "title": "Morfología urbana",
+        "prompt": "Define la morfología urbana y analiza sus elementos constitutivos: trama, parcelario y edificación.",
+        "keywords": [
+          "morfologia urbana",
+          "trama",
+          "parcelario",
+          "edificacion",
+          "tejido urbano",
+          "compacidad",
+          "densidad"
+        ],
+        "content": "#### Morfología urbana\nEstudia la **forma física y el paisaje construido** de la ciudad como resultado histórico acumulado. Siguiendo la escuela morfogenética (M.R.G. Conzen / Horacio Capel), se analiza mediante tres componentes:\n1. **El plano o trama viaria:** Red de calles, plazas y manzanas.\n2. **El parcelario:** División catastral de la propiedad del suelo (tamaño, forma y frente de lotes).\n3. **La edificación y usos:** Tipologías constructivas (manzana cerrada, bloque aislado, vivienda unifamiliar, autoconstrucción), alturas y densidad edificatoria."
+      },
+      {
+        "id": "t2-plano-urbano",
+        "title": "El plano urbano",
+        "prompt": "Describe las tipologías principales del plano urbano (ortogonal o en damero, radiocéntrico, irregular, lineal y mixto) con ejemplos.",
+        "keywords": [
+          "plano urbano",
+          "ortogonal",
+          "damero",
+          "cuadricula",
+          "radiocentrico",
+          "irregular",
+          "lineal",
+          "leyes de indias"
+        ],
+        "content": "#### El plano urbano\nEl plano sintetiza la geometría del trazado viario y refleja la historia y planificación de la ciudad:\n- **Plano ortogonal, en cuadrícula o damero:** Calles que se cortan en ángulo recto formando manzanas regulares. Característico de ciudades fundacionales hispanoamericanas (*Leyes de Indias*: Caracas, Bogotá, Lima, Mérida) y ensanches modernos.\n- **Plano radiocéntrico:** Vías radiales que convergen en un núcleo central combinadas con anillos concéntricos (ej. París, Moscú, Vitoria).\n- **Plano irregular:** Callejuelas sinuosas, sin geometría previa, típico de cascos medievales y de muchos barrios de crecimiento espontáneo o en laderas abruptas.\n- **Plano lineal:** Estructurado a lo largo de un eje dominante (río, vía férrea, carretera o línea costera).\n- **Plano mixto o compuesto:** Yuxtaposición histórica de un núcleo en damero o irregular, ensanches planificados y periferias modernas."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Evolución morfológica del plano compuesto:**\nEn ciudades andinas e hispanoamericanas como **Mérida** o **Caracas**, el núcleo fundacional conserva el **plano en damero** en torno a la Plaza Mayor (hoy Plaza Bolívar), sobre el cual se añadieron urbanizaciones jardín con trazado sinuoso en el siglo XX y sectores populares de **trama irregular** adaptados a quebradas y pendientes.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿De qué manera la topografía local y el régimen de propiedad del suelo transforman un plano originalmente ortogonal al expandirse hacia las periferias?"
+  },
+  {
+    "id": "tema-3",
+    "code": "TEMA 3",
+    "title": "Tema 3: La Función Urbana",
+    "short_title": "La Función Urbana",
+    "description": "Concepto, clasificación, determinación cuantitativa, situación geográfica y representación.",
+    "starter_prompt": "Desarrolla el Tema 3: concepto de función urbana, clasificación, métodos de determinación, relación con la situación geográfica y representación cartográfica.",
+    "keywords": [
+      "tema 3",
+      "funcion urbana",
+      "funciones urbanas",
+      "clasificacion",
+      "determinacion",
+      "base economica",
+      "nelson",
+      "alexandersson",
+      "indice de especializacion",
+      "pea",
+      "situacion geografica",
+      "representacion",
+      "diagrama triangular",
+      "industrial",
+      "comercial",
+      "administrativa"
+    ],
+    "subtopics": [
+      {
+        "id": "t3-concepto-funcion",
+        "title": "Concepto de función urbana",
+        "prompt": "Define el concepto de función urbana y su diferencia respecto a la morfología urbana.",
+        "keywords": [
+          "concepto de funcion urbana",
+          "rol economico",
+          "actividad dominante",
+          "funcion"
+        ],
+        "content": "#### Concepto de función urbana\nLa **función urbana** expresa la actividad principal o el conjunto de actividades económicas, sociales, políticas y culturales que una ciudad desempeña respecto a su población y, especialmente, hacia su área de influencia exterior. Mientras la morfología alude a la forma física visible, la función responde al **para qué sirve** y **cómo se inserta económicamente** la ciudad en el territorio."
+      },
+      {
+        "id": "t3-clasificacion",
+        "title": "Clasificación de las funciones urbanas",
+        "prompt": "Presenta la clasificación de las funciones urbanas con ejemplos concretos de cada tipo.",
+        "keywords": [
+          "clasificacion",
+          "comercial",
+          "industrial",
+          "administrativa",
+          "turistica",
+          "universitaria",
+          "portuaria",
+          "residencial"
+        ],
+        "content": "#### Clasificación de las funciones urbanas\nAunque las grandes metrópolis son **multifuncionales**, suelen identificarse funciones predominantes o especializadas:\n- **Función político-administrativa:** Capitales y sedes de gobierno y servicios públicos (ej. Caracas, Brasilia, Washington D.C.).\n- **Función comercial y financiera:** Nodos de intercambio, banca y servicios avanzados (ej. Nueva York, Panamá, Maracaibo históricamente como plaza comercial).\n- **Función industrial y minero-energética:** Manufactura, siderurgia, refinación o petroquímica (ej. Ciudad Guayana, Valencia, Monterrey, Ruhr).\n- **Función portuaria y de transporte:** Terminales marítimos, fluviales o ferroviarios (ej. Puerto Cabello, La Guaira, Róterdam).\n- **Función cultural, universitaria y religiosa:** Centros de educación superior o peregrinación (ej. Mérida, Salamanca, Oxford).\n- **Función turística y residencial (ciudades dormitorio):** Turismo de sol y playa, patrimonial o recreativo (ej. Porlamar, Cancún, Benidorm)."
+      },
+      {
+        "id": "t3-determinacion",
+        "title": "Determinación de la función urbana",
+        "prompt": "¿Cómo se determina cuantitativamente la función urbana? Explica la teoría de la base económica y los índices de especialización.",
+        "keywords": [
+          "determinacion",
+          "base economica",
+          "basico",
+          "no basico",
+          "nelson",
+          "alexandersson",
+          "cociente de localizacion",
+          "pea"
+        ],
+        "content": "#### Determinación de la función urbana\nPara identificar objetivamente la especialización funcional se emplean métodos estadísticos sobre la **Población Económicamente Activa (PEA)** por ramas de actividad:\n1. **Teoría de la Base Económica Urbana:** Distingue entre *actividades básicas* (exportadoras, generan ingresos externos y explican la razón de ser regional de la ciudad) y *actividades no básicas* (orientadas al consumo interno de los residentes).\n2. **Cociente de Localización ($CL$) e Índice de Especialización:** Compara el porcentaje de empleo en un sector $i$ dentro de la ciudad respecto al promedio del sistema nacional de ciudades; valores $CL > 1$ revelan especialización.\n3. **Método de H. Nelson (1955) y G. Alexandersson:** Utilizan desviaciones estándar sobre la media nacional o requisitos mínimos por rama para clasificar ciudades mono o multifuncionales."
+      },
+      {
+        "id": "t3-funcion-situacion",
+        "title": "Función urbana y situación geográfica",
+        "prompt": "Explica la relación entre la función urbana y la situación geográfica de la ciudad.",
+        "keywords": [
+          "funcion urbana y situacion",
+          "situacion geografica",
+          "encrucijada",
+          "puerto",
+          "frontera"
+        ],
+        "content": "#### Función urbana y situación geográfica\nLa **situación geográfica** condiciona fuertemente la especialización funcional: las ciudades situadas en **encrucijadas de vías**, pasos de montaña o estuarios tienden a desarrollar funciones comerciales y logísticas; las ubicadas en costas o desembocaduras asumen funciones portuarias; las próximas a yacimientos minerales o hidrocarburos desarrollan funciones extractivas e industriales; y las localizadas en fronteras desarrollan funciones aduaneras y binacionales (ej. San Cristóbal / Cúcuta)."
+      },
+      {
+        "id": "t3-representacion",
+        "title": "Representación de las funciones urbanas",
+        "prompt": "¿Cómo se representan gráfica y cartográficamente las funciones urbanas?",
+        "keywords": [
+          "representacion",
+          "diagrama triangular",
+          "ternario",
+          "cartografia tematica",
+          "simbolos proporcionales"
+        ],
+        "content": "#### Representación de las funciones urbanas\nLas funciones se comunican mediante herramientas estadísticas y cartográficas:\n- **Gráfico o diagrama triangular (ternario):** Ubica cada ciudad según la proporción de empleo en los sectores primario, secundario y terciario.\n- **Mapas de símbolos proporcionales y diagramas sectoriales (tortas):** Muestran tamaño poblacional junto con la estructura interna del empleo por ciudad en un sistema regional.\n- **Cartografía intraurbana de usos del suelo:** Zonas funcionales diferenciadas cromáticamente (residencial, industrial, comercial, equipamiento) para mostrar la distribución interna."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Especialización funcional en Venezuela:**\nAl aplicar el cociente de localización sobre la PEA urbana, **Ciudad Guayana** sobresale históricamente por su función **industrial-siderúrgica y energética** ligada a su situación en la confluencia del Orinoco y el Caroní; **Mérida** destaca en función **universitaria-servicios**; mientras **Porlamar** evidencia especialización **comercial-turística**.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Qué limitaciones tiene medir la función urbana únicamente a partir de la PEA formal en ciudades latinoamericanas con alta proporción de economía informal?"
+  },
+  {
+    "id": "tema-4",
+    "code": "TEMA 4",
+    "title": "Tema 4: Sistema de Ciudades",
+    "short_title": "Sistema de Ciudades",
+    "description": "Teoría General de Sistemas, jerarquía urbana, elementos del sistema y planificación urbano-regional.",
+    "starter_prompt": "Desarrolla el Tema 4: Teoría General de Sistemas aplicada a la Geografía Urbana, el sistema de ciudades, sus elementos y la planificación urbano-regional.",
+    "keywords": [
+      "tema 4",
+      "sistema de ciudades",
+      "teoria general de sistemas",
+      "tgs",
+      "bertalanffy",
+      "elementos",
+      "nodos",
+      "flujos",
+      "hinterland",
+      "christaller",
+      "lugar central",
+      "zipf",
+      "rango tamano",
+      "primacia",
+      "macrocefalia",
+      "planificacion urbana regional"
+    ],
+    "subtopics": [
+      {
+        "id": "t4-tgs",
+        "title": "Teoría General de Sistemas y Geografía Urbana",
+        "prompt": "¿Cómo se aplica la Teoría General de Sistemas (TGS) a la Geografía Urbana?",
+        "keywords": [
+          "teoria general de sistemas",
+          "tgs",
+          "bertalanffy",
+          "sistema abierto",
+          "entradas",
+          "salidas",
+          "retroalimentacion"
+        ],
+        "content": "#### Teoría General de Sistemas y Geografía Urbana\nDerivada de Ludwig von Bertalanffy y adoptada por la geografía cuantitativa (Brian Berry, Peter Haggett), la **Teoría General de Sistemas (TGS)** concibe tanto a la ciudad individual como al conjunto de ciudades como un **sistema abierto y dinámico** integrado por elementos interdependientes.\nPosee **entradas** (población, capital, energía, alimentos, información), **procesos de transformación interna**, **salidas** (bienes, servicios, innovaciones, residuos) y mecanismos de **retroalimentación** (*feedback*) que explican cómo el cambio en un nodo altera al conjunto de la red."
+      },
+      {
+        "id": "t4-sistema-ciudades",
+        "title": "Sistema de ciudades",
+        "prompt": "Explica qué es un sistema de ciudades, la teoría de Christaller, la ley rango-tamaño y la primacía urbana.",
+        "keywords": [
+          "sistema de ciudades",
+          "christaller",
+          "zipf",
+          "rango tamano",
+          "primacia",
+          "jerarquia",
+          "umbral",
+          "rango"
+        ],
+        "content": "#### Sistema de ciudades\nUn **sistema de ciudades** es una red de núcleos urbanos interconectados e interdependientes en un territorio nacional o regional, organizados jerárquicamente:\n- **Teoría del Lugar Central (Walter Christaller, 1933):** Explica la jerarquía de centros de servicios mediante *umbral* (demanda mínima) y *rango* (distancia máxima de desplazamiento), generando redes hexagonales ($K=3$ mercado, $K=4$ transporte, $K=7$ administración).\n- **Ley Rango-Tamaño (George Zipf):** En sistemas equilibrados, la población de la ciudad de rango $r$ tiende a $P_1 / r$.\n- **Primacía urbana o macrocefalia:** Ocurre cuando la ciudad principal duplica o multiplica con creces a la segunda ciudad (típico de varios países latinoamericanos), concentrando población, empleo e inversión."
+      },
+      {
+        "id": "t4-elementos",
+        "title": "Elementos de los sistemas urbanos",
+        "prompt": "¿Cuáles son los elementos estructurales de los sistemas urbanos (nodos, flujos, canales y áreas de influencia)?",
+        "keywords": [
+          "elementos",
+          "nodos",
+          "flujos",
+          "ejes",
+          "redes",
+          "hinterland",
+          "area de influencia"
+        ],
+        "content": "#### Elementos de los sistemas urbanos\nTodo sistema urbano regional se analiza a partir de cuatro componentes básicos:\n1. **Nodos o asentamientos:** Ciudades jerarquizadas (metrópolis nacionales, centros regionales, ciudades intermedias, centros locales).\n2. **Canales o ejes de conexión:** Infraestructura vial, ferroviaria, portuaria, aérea y redes digitales.\n3. **Flujos o interacciones:** Desplazamientos de personas (*commuting*, migraciones), mercancías, capitales e información.\n4. **Áreas de influencia (*hinterland* o áreas tributarias):** Territorios rurales y centros menores dependientes de los bienes y servicios de cada nodo."
+      },
+      {
+        "id": "t4-planificacion-regional",
+        "title": "La planificación urbana regional",
+        "prompt": "Explica el papel de la planificación urbana regional para equilibrar sistemas de ciudades y corregir la macrocefalia.",
+        "keywords": [
+          "planificacion urbana regional",
+          "polos de desarrollo",
+          "perroux",
+          "ciudades intermedias",
+          "equilibrio territorial"
+        ],
+        "content": "#### La planificación urbana regional\nBusca articular el desarrollo económico con el equilibrio territorial del sistema de ciudades para evitar la hiperconcentración metropolitana. Incluye estrategias como:\n- Impulso a **polos de desarrollo** (François Perroux / Jacques Boudeville) y ejes de desconcentración.\n- Fortalecimiento de **ciudades intermedias** como nodos prestadores de servicios agroindustriales, universitarios y sanitarios.\n- Mejora de la conectividad interurbana para integrar regiones rezagadas sin generar enclaves aislados."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Desconcentración y polos en Venezuela:**\nEl proyecto de **Ciudad Guayana** en la década de 1960 representó una estrategia clásica de planificación urbano-regional basada en la teoría de **polos de desarrollo**, buscando crear un contrapeso industrial al eje centro-norte costero (Caracas–Valencia–Maracay) aprovechando hierro y energía hidroeléctrica.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Por qué las políticas de polos de desarrollo industrial a menudo lograron concentrar población, pero no siempre difundieron bienestar homogéneo hacia su *hinterland* rural?"
+  },
+  {
+    "id": "tema-5",
+    "code": "TEMA 5",
+    "title": "Tema 5: Tecnologías Geoespaciales en Geografía Urbana",
+    "short_title": "Tecnologías y SIG",
+    "description": "SIG urbanos, bases de datos, cartografía digital, teledetección y herramientas de gestión.",
+    "starter_prompt": "Desarrolla el Tema 5: aplicación de SIG, bases de datos, cartografía digital, teledetección y herramientas informáticas en Geografía Urbana.",
+    "keywords": [
+      "tema 5",
+      "tecnologias geoespaciales",
+      "sig",
+      "gis",
+      "qgis",
+      "arcgis",
+      "postgis",
+      "bases de datos",
+      "cartografia digital",
+      "teledeteccion",
+      "satelite",
+      "landsat",
+      "sentinel",
+      "ndvi",
+      "ndbi",
+      "lst",
+      "lidar",
+      "isocronas",
+      "catastro digital",
+      "gestion urbana"
+    ],
+    "subtopics": [
+      {
+        "id": "t5-sig-urbano",
+        "title": "SIG y su aplicación en estudios urbanos",
+        "prompt": "¿Cómo se aplican los Sistemas de Información Geográfica (SIG) en el análisis y los estudios urbanos?",
+        "keywords": [
+          "sig",
+          "gis",
+          "estudios urbanos",
+          "accesibilidad",
+          "isocronas",
+          "analisis espacial",
+          "autocorrelacion"
+        ],
+        "content": "#### Sistemas de Información Geográfica (SIG) en estudios urbanos\nLos **SIG** integran hardware, software, datos georreferenciados y métodos de análisis para modelar la ciudad en capas temáticas. En estudios urbanos permiten:\n- **Análisis de accesibilidad y redes:** Cálculo de áreas de servicio e **isocronas** (tiempo a pie o en transporte público hasta hospitales, escuelas o parques).\n- **Superposición multicriterio:** Identificación de aptitud del suelo para expansión urbana evitando zonas de riesgo.\n- **Estadística espacial censal:** Mapeo de densidad, déficit de servicios e indicadores como el **Índice de Moran (LISA)** para detectar clústeres de segregación."
+      },
+      {
+        "id": "t5-bd-teledeteccion",
+        "title": "Bases de datos, cartografía digital y teledetección",
+        "prompt": "Explica el papel de las bases de datos espaciales, la cartografía digital y la teledetección (NDVI, NDBI, LST) en el estudio de las ciudades.",
+        "keywords": [
+          "bases de datos",
+          "cartografia digital",
+          "teledeteccion",
+          "ndvi",
+          "ndbi",
+          "lst",
+          "vectorial",
+          "raster"
+        ],
+        "content": "#### Bases de datos, cartografía digital y teledetección\n- **Bases de datos espaciales:** Estructuras relacionales con geometría (PostGIS, GeoPackage) que enlazan atributos censales o catastrales con manzanas, parcelas y redes de servicios (modelos **vectorial** y **ráster**).\n- **Cartografía digital y webmapping:** Geoportales interactivos y estándares interoperables (WMS, WFS, GeoJSON) para consulta ciudadana y gestión técnica.\n- **Teledetección urbana (Landsat, Sentinel-2, drones/VANT y LiDAR):** Permite monitorear la expansión multitemporal de la mancha urbana e índices espectrales clave: **NDVI** (vegetación urbana), **NDBI** (superficie construida) y **LST** (temperatura superficial para islas de calor)."
+      },
+      {
+        "id": "t5-herramientas",
+        "title": "Herramientas informáticas para gestión y planificación",
+        "prompt": "¿Qué herramientas informáticas y de código abierto o propietario se utilizan en la gestión y planificación urbana?",
+        "keywords": [
+          "herramientas informaticas",
+          "qgis",
+          "arcgis",
+          "google earth engine",
+          "openstreetmap",
+          "catastro",
+          "planificacion"
+        ],
+        "content": "#### Herramientas informáticas para gestión y planificación urbana\n- **SIG de escritorio y servidores:** **QGIS** (software libre ampliamente usado en universidades y municipios), **ArcGIS Pro**, **PostGIS** y **GeoServer**.\n- **Procesamiento satelital en la nube:** **Google Earth Engine (GEE)** para series históricas de crecimiento urbano y clima.\n- **Datos colaborativos y movilidad:** **OpenStreetMap (OSM)**, paquetes de análisis de redes (r5r, OSMnx) y gemelos digitales urbanos (*CityGML* / 3D)."
+      },
+      {
+        "id": "t5-casos-sig",
+        "title": "Ejemplos prácticos y estudios de caso geoespaciales",
+        "prompt": "Dame ejemplos prácticos y estudios de caso donde los SIG y la teledetección resuelven problemas de geografía urbana.",
+        "keywords": [
+          "ejemplos practicos",
+          "estudios de caso",
+          "aplicacion practica",
+          "mancha urbana",
+          "riesgo"
+        ],
+        "content": "#### Ejemplos prácticos y estudios de caso\n1. **Detección multitemporal de crecimiento urbano (1990–2025):** Clasificación supervisada de imágenes Landsat/Sentinel para cuantificar expansión sobre suelos agrícolas periurbanos.\n2. **Mapeo de susceptibilidad a inundaciones y deslizamientos:** Cruce de Modelo Digital de Elevaciones (MDE), pendientes, red de drenaje y densidad de población informal.\n3. **Actualización de catastro multifinalitario:** Uso de ortofotos con drones para delimitar parcelas, alturas constructivas y cobertura real de redes de agua."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Monitoreo de expansión e isla de calor con Sentinel/Landsat:**\nMediante **QGIS** y **Google Earth Engine**, un equipo de geografía urbana puede calcular la variación del índice **NDBI** entre 2000 y 2025 en ciudades de rápido crecimiento (como **Valencia–Maracay** o **Barquisimeto**) y cruzarla con **LST** y **NDVI** para priorizar sectores con déficit de arbolado y alta exposición térmica.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Por qué la cartografía digital y las imágenes satelitales por sí solas no sustituyen el trabajo de campo y el conocimiento social del territorio en barrios informales?"
+  },
+  {
+    "id": "tema-6",
+    "code": "TEMA 6",
+    "title": "Tema 6: Procesos Urbanos, Dinámicas y Servicios",
+    "short_title": "Dinámicas y Servicios",
+    "description": "Ritmos de urbanización, centro/ensanches/periferias, metropolización, riesgos y servicios públicos.",
+    "starter_prompt": "Desarrolla el Tema 6: procesos y ritmos de urbanización, expresión espacial (centro histórico, ensanches, periferias), metropolización, riesgos y servicios urbanos.",
+    "keywords": [
+      "tema 6",
+      "procesos urbanos",
+      "dinamicas espaciales",
+      "servicios publicos",
+      "servicios urbanos",
+      "centro historico",
+      "ensanches",
+      "periferias",
+      "industrial",
+      "metropolizacion",
+      "riesgos naturales",
+      "riesgos antropogenicos",
+      "agua",
+      "energia",
+      "residuos",
+      "catastro",
+      "gentrificacion"
+    ],
+    "subtopics": [
+      {
+        "id": "t6-procesos-ritmos",
+        "title": "Procesos de urbanización: crecimiento, expansión y ritmos",
+        "prompt": "Analiza los procesos de urbanización: crecimiento, expansión y diferencias en los ritmos urbanos entre países centrales y América Latina.",
+        "keywords": [
+          "procesos de urbanizacion",
+          "ritmos urbanos",
+          "transicion urbana",
+          "america latina"
+        ],
+        "content": "#### Procesos de urbanización: crecimiento, expansión y ritmos\nMientras Europa y Norteamérica experimentaron una urbanización más gradual ligada a la industrialización del siglo XIX, **América Latina y Venezuela** vivieron en el siglo XX una **urbanización acelerada** (pasando de sociedades mayoritariamente rurales a superar el 80% de población urbana en pocas décadas), produciendo déficits acumulados de vivienda e infraestructura."
+      },
+      {
+        "id": "t6-expresion-espacial",
+        "title": "Expresión espacial: centro histórico, ensanches, periferias",
+        "prompt": "Explica la expresión espacial de la ciudad: centro histórico, ensanches y periferias (formales e informales).",
+        "keywords": [
+          "expresion espacial",
+          "centro historico",
+          "ensanches",
+          "periferias",
+          "gentrificacion",
+          "barrios"
+        ],
+        "content": "#### Expresión espacial: centro histórico, ensanches y periferias\n- **Centro histórico:** Núcleo fundacional con valor patrimonial e institucional; suele enfrentar tensiones entre deterioro, terciarización informal, **gentrificación** o turistificación.\n- **Ensanches y áreas intermedias:** Expansiones planificadas (como los ensanches europeos del XIX o urbanizaciones modernas latinoamericanas) con densidades medias y dotación consolidada.\n- **Periferias:** Espacios heterogéneos donde coexisten urbanizaciones cerradas de clases medias-altas, polígonos de vivienda estatal y **asentamientos informales / barrios populares** autoconstruidos con vulnerabilidad jurídica y física."
+      },
+      {
+        "id": "t6-industria-metropolizacion",
+        "title": "Actividad industrial y metropolización",
+        "prompt": "¿Cómo se relacionan la actividad industrial, la deslocalización productiva y el proceso de metropolización?",
+        "keywords": [
+          "actividad industrial",
+          "metropolizacion",
+          "conurbacion",
+          "parques industriales",
+          "area metropolitana"
+        ],
+        "content": "#### Actividad industrial y metropolización\nLa industria fue motor de atracción demográfica y expansión periférica. Posteriormente, los costos del suelo y la congestión impulsaron la **deslocalización industrial** hacia corredores periurbanos y parques industriales fuera del núcleo central, acelerando la **conurbación** de municipios vecinos y consolidando **áreas metropolitanas** funcionales."
+      },
+      {
+        "id": "t6-riesgos",
+        "title": "Riesgos naturales y antropogénicos en la ciudad",
+        "prompt": "Analiza los riesgos naturales y antropogénicos en la ciudad y su relación con la vulnerabilidad socioespacial.",
+        "keywords": [
+          "riesgos naturales",
+          "riesgos antropogenicos",
+          "inundaciones",
+          "deslizamientos",
+          "sismos",
+          "vulnerabilidad"
+        ],
+        "content": "#### Riesgos naturales y antropogénicos en la ciudad\nEl riesgo urbano resulta de la interacción entre **amenaza** y **vulnerabilidad**:\n- **Riesgos de origen natural (socio-naturales):** Inundaciones por ocupación de planicies aluviales y embaulamiento de quebradas, movimientos en masa (deslizamientos) en laderas ocupadas sin drenaje, y amenaza sísmica.\n- **Riesgos antropogénicos:** Contaminación atmosférica e hídrica, accidentes industriales o de transporte de sustancias peligrosas, islas de calor e incendios urbanos."
+      },
+      {
+        "id": "t6-servicios-catastro",
+        "title": "Servicios urbanos: agua, energía, residuos y catastro",
+        "prompt": "Explica la importancia geográfica y de gestión de los servicios urbanos: agua, energía, residuos sólidos y catastro.",
+        "keywords": [
+          "servicios urbanos",
+          "agua",
+          "energia",
+          "residuos",
+          "catastro",
+          "infraestructura"
+        ],
+        "content": "#### Servicios urbanos: agua, energía, residuos y catastro\nLas redes técnicas sostienen el metabolismo cotidiano y revelan desigualdades socioespaciales:\n- **Agua potable y saneamiento:** Captación, aducción, distribución y tratamiento de aguas servidas; las periferias en cotas altas suelen sufrir racionamiento o menor presión.\n- **Energía eléctrica y telecomunicaciones:** Redes de suministro continuo y vulnerabilidad ante fallas.\n- **Gestión de residuos sólidos:** Recolección, transferencia, reciclaje y disposición final en rellenos sanitarios.\n- **Catastro urbano:** Inventario físico, jurídico y fiscal de los bienes inmuebles. Un **catastro multipropósito** actualizado es la base técnica indispensable para cobrar tributos justos, planificar servicios y regularizar la tenencia."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Riesgo y servicios en áreas metropolitanas venezolanas:**\nLa **Gran Caracas** muestra cómo la expansión sobre laderas de fuerte pendiente y quebradas (eje Petare, Antimano, El Valle) multiplica el riesgo de deslizamientos e inundaciones en época de lluvias, a la vez que exige sistemas complejos de bombeo de agua por cotas altitudinales y coordinación metropolitana de residuos (La Bonanza).",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Por qué la ausencia de un catastro urbano actualizado dificulta simultáneamente la justicia fiscal municipal, la mitigación de riesgos y la dotación de agua potable?"
+  },
+  {
+    "id": "tema-7",
+    "code": "TEMA 7",
+    "title": "Tema 7: Ordenación Territorial y Políticas Públicas",
+    "short_title": "Ordenación y Políticas",
+    "description": "Evolución de la ordenación territorial, marco legal venezolano (LOOT, LOOU) e instrumentos (POU, PDUL).",
+    "starter_prompt": "Desarrolla el Tema 7: ordenación del territorio, políticas públicas en Venezuela, marco legal (LOOT y LOOU) e instrumentos POU, PDUL y esquemas de ordenamiento.",
+    "keywords": [
+      "tema 7",
+      "ordenacion del territorio",
+      "ordenamiento territorial",
+      "politicas publicas",
+      "venezuela",
+      "marco legal",
+      "loot",
+      "loou",
+      "ley organica",
+      "pou",
+      "pdul",
+      "esquemas de ordenamiento",
+      "ordenanzas",
+      "zonificacion",
+      "poder publico municipal"
+    ],
+    "subtopics": [
+      {
+        "id": "t7-concepto-evolucion",
+        "title": "Conceptos y evolución de la ordenación del territorio",
+        "prompt": "Explica el concepto y la evolución de la ordenación del territorio desde el enfoque físico hasta la gobernanza integral.",
+        "keywords": [
+          "evolucion",
+          "ordenacion del territorio",
+          "concepto",
+          "carta europea",
+          "planificacion territorial"
+        ],
+        "content": "#### Conceptos y evolución de la ordenación del territorio\nLa **ordenación del territorio** es la expresión espacial de las políticas económicas, sociales, culturales y ecológicas de una sociedad (Carta Europea, 1983). Evolucionó desde un urbanismo higienista y físico-espacial de zonificación rígida hacia una **planificación estratégica, ambiental y participativa** que busca equilibrar usos del suelo, proteger áreas vulnerables y mejorar la calidad de vida."
+      },
+      {
+        "id": "t7-sistemas-integracion",
+        "title": "Sistemas urbanos e integración en ordenación territorial",
+        "prompt": "¿Cómo se integran los sistemas de ciudades dentro de los planes nacionales y regionales de ordenación del territorio?",
+        "keywords": [
+          "integracion",
+          "sistemas urbanos",
+          "planes regionales",
+          "escala nacional",
+          "escala local"
+        ],
+        "content": "#### Sistemas urbanos y su integración en la ordenación territorial\nEl sistema de ciudades actúa como la **armazón articuladora** de la ordenación territorial: permite jerarquizar inversiones en infraestructura, coordinar ámbitos supramunicipales (planes regionales y estadales) y enlazar la planificación macro-territorial con la regulación intraurbana a escala local."
+      },
+      {
+        "id": "t7-politicas-venezuela",
+        "title": "Políticas públicas y planificación urbana en Venezuela",
+        "prompt": "Analiza la evolución de las políticas públicas y la planificación urbana en Venezuela.",
+        "keywords": [
+          "politicas publicas",
+          "venezuela",
+          "desconcentracion",
+          "vivienda",
+          "centralismo",
+          "descentralizacion"
+        ],
+        "content": "#### Políticas públicas y planificación urbana en Venezuela\nA partir de la expansión petrolera del siglo XX, el Estado venezolano impulsó la modernización vial, la vivienda pública (Banco Obrero / INAVI), planes de desconcentración industrial y programas de habilitación de barrios. Desde finales de los años 80 y 90, la **descentralización** transfirió mayor peso de la gestión urbana cotidiana a gobernaciones y alcaldías, enfrentando retos persistentes de coordinación metropolitana, financiamiento local y ocupación informal del suelo."
+      },
+      {
+        "id": "t7-marco-legal",
+        "title": "Marco legal: Leyes orgánicas de ordenación territorial y urbanística",
+        "prompt": "Explica el marco legal venezolano de ordenación territorial y urbanística: LOOT (1983), LOOU (1987) y competencias municipales.",
+        "keywords": [
+          "marco legal",
+          "loot",
+          "loou",
+          "ley organica",
+          "1983",
+          "1987",
+          "competencias",
+          "municipio",
+          "loppm"
+        ],
+        "content": "#### Marco legal en Venezuela: LOOT, LOOU y competencias\n- **Ley Orgánica para la Ordenación del Territorio (LOOT, 1983):** Establece la estructura jerárquica de planes nacionales, regionales, estadales y de Áreas Bajo Régimen de Administración Especial (**ABRAE**), definiendo la política global de ocupación del espacio.\n- **Ley Orgánica de Ordenación Urbanística (LOOU, 1987):** Regula específicamente la planificación y desarrollo dentro del ámbito urbano, distribuyendo competencias entre el Poder Nacional (políticas globales y POU) y el Poder Municipal (elaboración y control del PDUL y variables urbanas fundamentales).\n- **Constitución (1999) y Ley Orgánica del Poder Público Municipal (LOPPM):** Ratifican la autonomía y competencia del municipio en ordenación territorial y urbanística local, catastro, servicios públicos y control de edificaciones."
+      },
+      {
+        "id": "t7-instrumentos",
+        "title": "Instrumentos: POU, PDUL y esquemas de ordenamiento",
+        "prompt": "Detalla los instrumentos de planificación urbana en Venezuela: POU, PDUL, esquemas de ordenamiento sumario y ordenanzas.",
+        "keywords": [
+          "instrumentos",
+          "pou",
+          "pdul",
+          "esquemas de ordenamiento",
+          "ordenanza",
+          "zonificacion",
+          "plan especial"
+        ],
+        "content": "#### Instrumentos de planificación urbana (POU, PDUL y otros)\n1. **POU (Plan de Ordenación Urbanística):** Instrumento formulado por el Ejecutivo Nacional (en coordinación con estados y municipios) para grandes áreas urbanas o metropolitanas; define la poligonal urbana, grandes usos del suelo, vialidad arterial, densidades globales y reservas para equipamiento.\n2. **PDUL (Plan de Desarrollo Urbano Local):** Competencia municipal que desarrolla en detalle las directrices del POU a escala de parroquia/sector; establece la **zonificación**, vialidad local, parcelas mínimas, retiros, alturas y **Variables Urbanas Fundamentales**, y se aprueba mediante **Ordenanza Municipal**.\n3. **Esquemas de Ordenamiento Sumario:** Instrumentos simplificados aplicables a centros poblados menores o de rápido crecimiento donde no se justifica aún un POU/PDUL complejo.\n4. **Planes Especiales:** Enfocados en áreas específicas como centros históricos, zonas de riesgo o rehabilitación de barrios."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Jerarquía POU → PDUL en municipios venezolanos:**\nCuando un municipio metropolitano (como Chacao, Baruta o Libertador en el Área Metropolitana de Caracas, o municipios de Valencia y Mérida) actualiza su **PDUL**, debe respetar los lineamientos macro del **POU** (poligonal urbana, áreas protectoras y vialidad estructural) y traducirlos en una ordenanza de zonificación exigible para permisos de construcción.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Qué ocurre en la práctica urbana cuando la actualización de los POU y PDUL queda rezagada décadas frente a la dinámica real del mercado inmobiliario y la autoconstrucción?"
+  },
+  {
+    "id": "tema-8",
+    "code": "TEMA 8",
+    "title": "Tema 8: Sostenibilidad, Percepción y Nuevas Perspectivas",
+    "short_title": "Sostenibilidad y Percepción",
+    "description": "Ecología y metabolismo urbano, indicadores ODS 11, ciudad compacta vs. dispersa y geografía de la percepción.",
+    "starter_prompt": "Desarrolla el Tema 8: ecología y metabolismo urbano, indicadores de sostenibilidad, ciudad compacta vs. ciudad dispersa y geografía de la percepción.",
+    "keywords": [
+      "tema 8",
+      "sostenibilidad",
+      "ecologia urbana",
+      "metabolismo urbano",
+      "wolman",
+      "indicadores ambientales",
+      "ods 11",
+      "ciudad compacta",
+      "ciudad dispersa",
+      "sprawl",
+      "geografia de la percepcion",
+      "kevin lynch",
+      "imagen de la ciudad",
+      "mapas mentales",
+      "dimension social",
+      "derecho a la ciudad",
+      "lefebvre",
+      "espacio vivido"
+    ],
+    "subtopics": [
+      {
+        "id": "t8-ecologia-metabolismo",
+        "title": "Ecología urbana y metabolismo urbano",
+        "prompt": "Explica la ecología urbana y el concepto de metabolismo urbano (linear vs. circular) de Abel Wolman.",
+        "keywords": [
+          "ecologia urbana",
+          "metabolismo urbano",
+          "wolman",
+          "flujos",
+          "metabolismo circular"
+        ],
+        "content": "#### Ecología urbana y metabolismo urbano\n- **Ecología urbana:** Analiza la ciudad como un socioecosistema donde interactúan componentes bióticos (arbolado, fauna, corredores ecológicos), abióticos (suelo, microclima, hidrología) y sociales.\n- **Metabolismo urbano (Abel Wolman, 1965):** Cuantifica los flujos de entrada (agua, energía, alimentos, materiales) y de salida (residuos, aguas residuales, emisiones GEI). La sostenibilidad busca pasar de un **metabolismo lineal** (extractivo y contaminante) a un **metabolismo circular** (reutilización, eficiencia hídrica y energética)."
+      },
+      {
+        "id": "t8-indicadores",
+        "title": "Indicadores ambientales y sostenibilidad urbana",
+        "prompt": "¿Qué indicadores ambientales y de sostenibilidad urbana se utilizan (ODS 11, huella ecológica, áreas verdes por habitante)?",
+        "keywords": [
+          "indicadores ambientales",
+          "sostenibilidad urbana",
+          "ods 11",
+          "huella ecologica",
+          "areas verdes"
+        ],
+        "content": "#### Indicadores ambientales y sostenibilidad urbana\nPara evaluar el desempeño ambiental urbano y el cumplimiento del **ODS 11** (*Ciudades y comunidades sostenibles*), se utilizan indicadores como:\n- **Área verde efectiva por habitante** (referencia OMS/ONU-Hábitat y su distribución equitativa).\n- **Calidad del aire** ($PM_{2.5}$, $PM_{10}$, $NO_2$) y consumo energético/hídrico per cápita.\n- **Tasa de reciclaje**, cobertura de saneamiento y porcentaje de viajes en transporte público o modos activos.\n- **Huella ecológica urbana:** Superficie bioproductiva requerida para sostener los consumos de la ciudad."
+      },
+      {
+        "id": "t8-compacta-vs-dispersa",
+        "title": "Ciudad compacta versus ciudad dispersa",
+        "prompt": "Realiza un análisis comparativo entre el modelo de ciudad compacta y el modelo de ciudad dispersa (urban sprawl).",
+        "keywords": [
+          "ciudad compacta",
+          "ciudad dispersa",
+          "sprawl",
+          "analisis comparativo",
+          "densidad",
+          "mixtura de usos"
+        ],
+        "content": "#### Ciudad compacta vs. ciudad dispersa: análisis comparativo\n- **Ciudad compacta (alta densidad + mixtura de usos):** Reduce la ocupación de suelo agrícola/natural, acorta distancias cotidianas, hace viable el transporte público y reduce costos por habitante en redes de agua y electricidad; sin embargo, sin buena planificación puede agravar la congestión, el hacinamiento y la isla de calor.\n- **Ciudad dispersa (*Urban Sprawl*):** Baja densidad, zonificación monofuncional y alta dependencia del automóvil privado. Incrementa las emisiones de transporte, fragmenta ecosistemas y encarece la extensión de servicios públicos."
+      },
+      {
+        "id": "t8-percepcion-social",
+        "title": "Geografía de la percepción y dimensión social",
+        "prompt": "Explica la geografía de la percepción (Kevin Lynch, mapas mentales) y las nuevas perspectivas sociales en Geografía Urbana.",
+        "keywords": [
+          "geografia de la percepcion",
+          "kevin lynch",
+          "imagen de la ciudad",
+          "mapas mentales",
+          "sendas",
+          "bordes",
+          "nodos",
+          "hitos",
+          "dimension social",
+          "genero"
+        ],
+        "content": "#### Geografía de la percepción y dimensión social\n- **Geografía de la percepción y el comportamiento:** Sostiene que las personas actúan según la imagen subjetiva que construyen del espacio urbano (*mapas mentales*). **Kevin Lynch** (*La imagen de la ciudad*, 1960) identificó cinco elementos de legibilidad urbana: **sendas** (recorridos), **bordes** (barreras), **barrios** (secciones reconocibles), **nodos** (puntos estratégicos de encuentro) e **hitos** (referentes visuales).\n- **Dimensión social y nuevas perspectivas:** Incorpora el **derecho a la ciudad** (Henri Lefebvre), el análisis crítico de la segregación y gentrificación, la **ciudad de los 15 minutos** (Carlos Moreno), el **urbanismo feminista y de los cuidados** (seguridad percibida, movilidad cotidiana) y la participación comunitaria en el diseño urbano."
+      }
+    ],
+    "case_study": "**Ejemplo aplicado — Legibilidad urbana y sostenibilidad cotidiana:**\nEn ejercicios de **mapas mentales** con estudiantes universitarios sobre su ciudad, suelen aparecer como **hitos** edificios emblemáticos o montañas (como el Ávila en Caracas o la Sierra Nevada en Mérida), como **nodos** estaciones de metro o plazas centrales, y como **bordes** autopistas o ríos canalizados que fracturan la continuidad peatonal entre barrios.",
+    "critical_question": "**Pregunta de análisis crítico:** ¿Cómo puede conciliarse la densidad propia de la *ciudad compacta* con la necesidad de áreas verdes amplias y confort térmico frente al cambio climático?"
+  }
+];
+  const GLOSSARY_TERMS = [
+  {
+    "term": "Emplazamiento (Sitio) y Situación",
+    "author": "Tema 1 · Geografía Urbana clásica",
+    "definition": "El sitio es el soporte físico inmediato donde se asienta la ciudad (valle, ladera, bahía); la situación es su posición relativa respecto a rutas, recursos y otros centros urbanos."
+  },
+  {
+    "term": "Continuo urbano-rural",
+    "author": "Tema 1 · Geografía contemporánea",
+    "definition": "Perspectiva que supera la dicotomía rígida campo-ciudad para describir transiciones graduales e híbridas en las franjas rururbanas y periurbanas."
+  },
+  {
+    "term": "Morfología urbana",
+    "author": "Tema 2 · M.R.G. Conzen / H. Capel",
+    "definition": "Estudio de la forma física de la ciudad a través de tres elementos: plano (trama viaria), parcelario (división de lotes) y edificación."
+  },
+  {
+    "term": "Plano en damero (ortogonal)",
+    "author": "Tema 2 · Ordenanzas de Indias",
+    "definition": "Trazado de calles rectas que se cruzan perpendicularmente formando manzanas cuadradas o rectangulares, característico de la ciudad colonial hispanoamericana."
+  },
+  {
+    "term": "Función urbana",
+    "author": "Tema 3 · Análisis funcional",
+    "definition": "Actividad económica, política, cultural o logística dominante que ejerce una ciudad respecto a su propia población y hacia su área de influencia exterior."
+  },
+  {
+    "term": "Base económica urbana",
+    "author": "Tema 3 · Actividades básicas y no básicas",
+    "definition": "Modelo analítico que distingue las actividades exportadoras que atraen ingresos externos a la ciudad (básicas) de las orientadas al consumo interno (no básicas)."
+  },
+  {
+    "term": "Lugar Central (Umbral y Rango)",
+    "author": "Tema 4 · Walter Christaller (1933)",
+    "definition": "Teoría sobre la jerarquía espacial de centros proveedores de servicios según la demanda mínima rentable (umbral) y la distancia máxima de desplazamiento (rango)."
+  },
+  {
+    "term": "Primacía urbana (Macrocefalia)",
+    "author": "Tema 4 · Mark Jefferson",
+    "definition": "Concentración desproporcionada de población, economía y poder político en la ciudad principal de un país respecto al resto de su sistema urbano."
+  },
+  {
+    "term": "Índices NDVI, NDBI y LST",
+    "author": "Tema 5 · Teledetección urbana",
+    "definition": "Índices satelitales usados en SIG urbanos para medir vigor vegetal (NDVI), área edificada/impermeable (NDBI) y temperatura superficial terrestre (LST)."
+  },
+  {
+    "term": "Catastro multipropósito",
+    "author": "Tema 5 y 6 · Gestión urbana",
+    "definition": "Inventario georreferenciado físico, jurídico y fiscal de las parcelas urbanas que sirve de soporte para tributación, servicios públicos y ordenamiento."
+  },
+  {
+    "term": "Metropolización y Conurbación",
+    "author": "Tema 6 · Patrick Geddes / Dinámicas urbanas",
+    "definition": "Integración física (conurbación) y funcional (metropolización) de varios municipios en una gran unidad urbana articulada por flujos cotidianos."
+  },
+  {
+    "term": "LOOT y LOOU (Venezuela)",
+    "author": "Tema 7 · Marco legal venezolano (1983 / 1987)",
+    "definition": "Leyes orgánicas que establecen la jerarquía de planificación territorial nacional/regional (LOOT) y el sistema de ordenación urbanística nacional y municipal (LOOU)."
+  },
+  {
+    "term": "POU y PDUL",
+    "author": "Tema 7 · Instrumentos de planificación",
+    "definition": "El Plan de Ordenación Urbanística (POU, nacional) fija directrices urbanas generales; el Plan de Desarrollo Urbano Local (PDUL, municipal) detalla zonificación y variables urbanas mediante ordenanza."
+  },
+  {
+    "term": "Metabolismo urbano",
+    "author": "Tema 8 · Abel Wolman (1965)",
+    "definition": "Contabilidad y análisis de los flujos de entrada (agua, energía, materiales) y salidas (residuos, emisiones) que sostienen la vida urbana."
+  },
+  {
+    "term": "Ciudad compacta vs. ciudad dispersa",
+    "author": "Tema 8 · Sostenibilidad urbana",
+    "definition": "Contraste entre urbes densas con usos mixtos y proximidad peatonal frente a expansiones de baja densidad dependientes del automóvil (urban sprawl)."
+  },
+  {
+    "term": "Imagen de la ciudad (5 elementos)",
+    "author": "Tema 8 · Kevin Lynch (1960)",
+    "definition": "Modelo de geografía de la percepción que explica la legibilidad urbana mediante sendas, bordes, barrios, nodos e hitos en los mapas mentales ciudadanos."
+  }
+];
+  const QUIZ_BANK = [
+  {
+    "id": "q-t1-1",
+    "topic_id": "tema-1",
+    "topic": "Tema 1: Visión General de la Geografía Urbana",
+    "question": "En Geografía Urbana, la diferencia fundamental entre 'sitio' (emplazamiento) y 'situación' (posición) radica en que:",
+    "options": [
+      "El sitio se refiere únicamente a las ordenanzas municipales y la situación al plano vial.",
+      "El sitio alude a las características físicas locales del terreno donde se asienta la ciudad, mientras la situación expresa su localización relativa respecto a rutas y territorios.",
+      "El sitio cambia cada año según el censo y la situación permanece idéntica.",
+      "Ambos conceptos significan exactamente lo mismo en el análisis geográfico."
+    ],
+    "correct_index": 1,
+    "explanation": "El sitio o emplazamiento describe el soporte topográfico e hidrográfico inmediato (valle, bahía, terraza), mientras que la situación evalúa la conectividad y posición relativa a escala regional o nacional.",
+    "author_ref": "Tema 1 · Conceptos básicos del fenómeno urbano"
+  },
+  {
+    "id": "q-t1-2",
+    "topic_id": "tema-1",
+    "topic": "Tema 1: Visión General de la Geografía Urbana",
+    "question": "¿Por qué la geografía contemporánea prefiere hablar de un 'continuo urbano-rural' en lugar de una frontera rígida?",
+    "options": [
+      "Porque las áreas rurales ya no producen alimentos.",
+      "Porque la expansión de servicios, movilidad y usos mixtos genera franjas rururbanas con rasgos intermedios entre lo urbano y lo rural.",
+      "Porque todos los países usan exactamente el mismo umbral de 50.000 habitantes.",
+      "Porque el plano ortogonal desapareció de las ciudades actuales."
+    ],
+    "correct_index": 1,
+    "explanation": "La difusión de infraestructuras, la movilidad cotidiana y la periurbanización difuminan el límite estricto entre ciudad y campo.",
+    "author_ref": "Tema 1 · El concepto de lo urbano (urbano/rural)"
+  },
+  {
+    "id": "q-t2-1",
+    "topic_id": "tema-2",
+    "topic": "Tema 2: El Sistema Urbano",
+    "question": "¿Cuáles son los tres componentes físicos clásicos que integran el análisis de la morfología urbana?",
+    "options": [
+      "Clima, latitud y altitud.",
+      "Plano (trama viaria), parcelario y edificación.",
+      "Sector primario, secundario y terciario.",
+      "POU, PDUL y ordenanzas fiscales."
+    ],
+    "correct_index": 1,
+    "explanation": "Siguiendo a Conzen y Capel, la morfología urbana analiza la articulación histórica entre el trazado de calles (plano), la división del suelo (parcelario) y las tipologías edificatorias.",
+    "author_ref": "Tema 2 · Morfología urbana"
+  },
+  {
+    "id": "q-t2-2",
+    "topic_id": "tema-2",
+    "topic": "Tema 2: El Sistema Urbano",
+    "question": "¿Cuál es la principal diferencia del modelo sectorial de Homer Hoyt (1939) frente al modelo de anillos concéntricos de Burgess (1925)?",
+    "options": [
+      "Hoyt propone que las áreas residenciales de altos ingresos se expanden en cuñas a lo largo de ejes de transporte y amenidades ambientales.",
+      "Hoyt elimina por completo el Distrito Central de Negocios (CBD).",
+      "Burgess solo estudió ciudades medievales europeas.",
+      "Hoyt plantea que todas las ciudades deben tener plano radiocéntrico."
+    ],
+    "correct_index": 0,
+    "explanation": "Hoyt introdujo el peso direccional de los corredores de transporte y las preferencias ambientales, generando sectores radiales en lugar de anillos uniformes.",
+    "author_ref": "Tema 2 · Estructura urbana (Hoyt, 1939)"
+  },
+  {
+    "id": "q-t3-1",
+    "topic_id": "tema-3",
+    "topic": "Tema 3: La Función Urbana",
+    "question": "Según la Teoría de la Base Económica Urbana utilizada para determinar funciones urbanas, ¿qué caracteriza a las 'actividades básicas'?",
+    "options": [
+      "Son únicamente los servicios de recolección de basura municipal.",
+      "Son actividades que producen bienes o servicios exportados fuera de la ciudad, atrayendo ingresos externos.",
+      "Son actividades destinadas exclusivamente al autoconsumo familiar sin intercambio monetario.",
+      "Representan solo la construcción de viviendas unifamiliares."
+    ],
+    "correct_index": 1,
+    "explanation": "Las actividades básicas generan flujos de ingreso desde el exterior hacia la ciudad (industria exportadora, turismo, servicios regionales), impulsando el empleo no básico local.",
+    "author_ref": "Tema 3 · Determinación de la función urbana"
+  },
+  {
+    "id": "q-t3-2",
+    "topic_id": "tema-3",
+    "topic": "Tema 3: La Función Urbana",
+    "question": "¿Qué gráfico estadístico es clásico para representar y comparar simultáneamente el peso del empleo primario, secundario y terciario de distintas ciudades?",
+    "options": [
+      "Un perfil topográfico longitudinal.",
+      "Un diagrama triangular (ternario).",
+      "Una curva de oferta y demanda simple.",
+      "Un histograma de precipitaciones mensuales."
+    ],
+    "correct_index": 1,
+    "explanation": "El diagrama triangular permite proyectar cada ciudad en función de tres porcentajes que suman 100% (sectores I, II y III), visualizando tipologías funcionales.",
+    "author_ref": "Tema 3 · Representación de las funciones urbanas"
+  },
+  {
+    "id": "q-t4-1",
+    "topic_id": "tema-4",
+    "topic": "Tema 4: Sistema de Ciudades",
+    "question": "En la Teoría del Lugar Central de Walter Christaller, ¿qué representa el 'umbral' de un servicio?",
+    "options": [
+      "La altura máxima permitida para edificios comerciales.",
+      "La distancia máxima que un consumidor está dispuesto a viajar.",
+      "La población o demanda mínima necesaria para que el servicio sea económicamente rentable.",
+      "El número de autopistas que conectan dos metrópolis."
+    ],
+    "correct_index": 2,
+    "explanation": "El umbral es el mínimo de población/demanda requerido para sostener una oferta, mientras que el rango es la distancia máxima de atracción del consumidor.",
+    "author_ref": "Tema 4 · Walter Christaller (1933)"
+  },
+  {
+    "id": "q-t4-2",
+    "topic_id": "tema-4",
+    "topic": "Tema 4: Sistema de Ciudades",
+    "question": "Desde la Teoría General de Sistemas aplicada a la Geografía Urbana, un sistema de ciudades se caracteriza por ser:",
+    "options": [
+      "Un sistema cerrado y estático sin intercambio con su entorno.",
+      "Un sistema abierto integrado por nodos, ejes, flujos e interacciones con entradas, procesos, salidas y retroalimentación.",
+      "Un listado aislado de censos sin relación entre localidades.",
+      "Un modelo aplicable exclusivamente a islas oceánicas."
+    ],
+    "correct_index": 1,
+    "explanation": "Los sistemas urbanos intercambian población, energía, bienes e información con su entorno y entre sus nodos, ajustándose mediante retroalimentación.",
+    "author_ref": "Tema 4 · Teoría General de Sistemas y Geografía Urbana"
+  },
+  {
+    "id": "q-t5-1",
+    "topic_id": "tema-5",
+    "topic": "Tema 5: Tecnologías Geoespaciales",
+    "question": "Si deseas mapear mediante teledetección satelital (Landsat/Sentinel) la expansión de áreas edificadas y su contraste con la cobertura vegetal en una ciudad, ¿qué par de índices espectrales resulta más pertinente?",
+    "options": [
+      "NDBI (área edificada) y NDVI (vegetación).",
+      "Índice de Gini y tasa de natalidad.",
+      "Curva hipsométrica y rosa de los vientos.",
+      "Cociente de localización y diagrama ternario."
+    ],
+    "correct_index": 0,
+    "explanation": "El NDBI resalta superficies impermeables/construidas y el NDVI cuantifica el vigor de la vegetación urbana, complementándose con LST para temperatura superficial.",
+    "author_ref": "Tema 5 · Teledetección aplicada a estudios urbanos"
+  },
+  {
+    "id": "q-t5-2",
+    "topic_id": "tema-5",
+    "topic": "Tema 5: Tecnologías Geoespaciales",
+    "question": "¿Cuál es la principal utilidad del análisis de isocronas en un SIG aplicado a la planificación urbana?",
+    "options": [
+      "Medir el espesor geológico del subsuelo profundo.",
+      "Delimitar áreas alcanzables en un tiempo determinado desde un equipamiento (hospital, escuela, estación) a través de la red vial o peatonal.",
+      "Redactar el texto jurídico de las ordenanzas municipales.",
+      "Sustituir las entrevistas cualitativas en etnografía."
+    ],
+    "correct_index": 1,
+    "explanation": "Las isocronas sobre redes viales permiten detectar brechas territoriales de accesibilidad real a servicios urbanos esenciales.",
+    "author_ref": "Tema 5 · SIG y análisis de redes urbanas"
+  },
+  {
+    "id": "q-t6-1",
+    "topic_id": "tema-6",
+    "topic": "Tema 6: Procesos Urbanos y Servicios",
+    "question": "¿Qué función cumple un catastro urbano multipropósito actualizado en la gestión municipal?",
+    "options": [
+      "Únicamente contar la cantidad de parques nacionales del país.",
+      "Integrar información física, jurídica y fiscal de los inmuebles para respaldar la tributación, la dotación de servicios y el control urbanístico.",
+      "Controlar exclusivamente las rutas aéreas internacionales.",
+      "Impedir la actualización de los planos digitales de la ciudad."
+    ],
+    "correct_index": 1,
+    "explanation": "El catastro multipropósito vincula geometría parcelaria, titularidad, valor fiscal y variables constructivas, siendo clave para la gestión de servicios y finanzas locales.",
+    "author_ref": "Tema 6 · Servicios urbanos y catastro"
+  },
+  {
+    "id": "q-t6-2",
+    "topic_id": "tema-6",
+    "topic": "Tema 6: Procesos Urbanos y Servicios",
+    "question": "¿Por qué los riesgos naturales en la ciudad (como inundaciones o deslizamientos) suelen considerarse riesgos socio-naturales?",
+    "options": [
+      "Porque solo ocurren en zonas deshabitadas.",
+      "Porque su impacto depende tanto de la amenaza física como de la vulnerabilidad producida por la ocupación desigual del suelo y el déficit de drenajes.",
+      "Porque no tienen ninguna relación con la actividad humana.",
+      "Porque afectan únicamente a edificaciones con plano ortogonal."
+    ],
+    "correct_index": 1,
+    "explanation": "La impermeabilización, el embaulamiento de quebradas y el asentamiento en laderas inestables por falta de acceso al suelo seguro transforman amenazas naturales en desastres urbanos.",
+    "author_ref": "Tema 6 · Riesgos naturales y antropogénicos"
+  },
+  {
+    "id": "q-t7-1",
+    "topic_id": "tema-7",
+    "topic": "Tema 7: Ordenación Territorial y Políticas Públicas",
+    "question": "Dentro del marco legal urbanístico venezolano (LOOU), ¿qué diferencia jerárquica existe entre el POU y el PDUL?",
+    "options": [
+      "El POU es elaborado por los consejos comunales y el PDUL por la ONU.",
+      "El POU fija las directrices generales y poligonal urbana a nivel nacional/metropolitano, mientras el PDUL detalla a escala municipal la zonificación y variables urbanas mediante ordenanza.",
+      "Ambos documentos son idénticos y no requieren aprobación legal.",
+      "El PDUL solo regula áreas agrícolas rurales fuera de la ciudad."
+    ],
+    "correct_index": 1,
+    "explanation": "Conforme a la LOOU (1987), el Plan de Ordenación Urbanística (POU) establece el marco estructural general y el Plan de Desarrollo Urbano Local (PDUL) lo desarrolla en detalle a nivel municipal.",
+    "author_ref": "Tema 7 · LOOU / Instrumentos POU y PDUL"
+  },
+  {
+    "id": "q-t7-2",
+    "topic_id": "tema-7",
+    "topic": "Tema 7: Ordenación Territorial y Políticas Públicas",
+    "question": "¿Qué instrumento de planificación se contempla en la legislación urbanística venezolana para orientar el crecimiento de centros poblados pequeños o de menor complejidad antes de contar con un PDUL completo?",
+    "options": [
+      "Esquemas de Ordenamiento Sumario.",
+      "Tratados Internacionales de Comercio.",
+      "Índice de Disimilitud de Duncan.",
+      "Diagramas ternarios de Nelson."
+    ],
+    "correct_index": 0,
+    "explanation": "Los Esquemas de Ordenamiento Sumario sirven como instrumento ágil para regular usos básicos y vías en localidades pequeñas o de crecimiento inicial.",
+    "author_ref": "Tema 7 · Instrumentos de planificación urbana"
+  },
+  {
+    "id": "q-t8-1",
+    "topic_id": "tema-8",
+    "topic": "Tema 8: Sostenibilidad, Percepción y Nuevas Perspectivas",
+    "question": "En el libro 'La imagen de la ciudad' (1960), referente de la Geografía de la Percepción, ¿qué cinco elementos identificó Kevin Lynch en los mapas mentales urbanos?",
+    "options": [
+      "Anillos, sectores, núcleos, umbrales y rangos.",
+      "Sendas, bordes, barrios, nodos e hitos.",
+      "NDVI, NDBI, LST, SIG y SQL.",
+      "POU, PDUL, LOOT, LOOU y ABRAE."
+    ],
+    "correct_index": 1,
+    "explanation": "Kevin Lynch demostró que los ciudadanos estructuran mentalmente la legibilidad de la ciudad a través de sendas, bordes, barrios, nodos e hitos.",
+    "author_ref": "Tema 8 · Kevin Lynch (1960)"
+  },
+  {
+    "id": "q-t8-2",
+    "type": "multiple_choice",
+    "topic_id": "tema-8",
+    "topic": "Tema 8: Sostenibilidad, Percepción y Nuevas Perspectivas",
+    "question": "En el debate comparativo entre ciudad compacta y ciudad dispersa, ¿cuál es una ventaja ambiental clave del modelo de ciudad compacta con mixtura de usos?",
+    "options": [
+      "Maximiza la distancia obligatoria en automóvil privado.",
+      "Reduce el consumo de suelo per cápita, optimiza redes de servicios y favorece la movilidad peatonal y el transporte público.",
+      "Elimina la necesidad de áreas verdes en toda la ciudad.",
+      "Impide la existencia de comercio en planta baja."
+    ],
+    "correct_index": 1,
+    "hint": "Piensa en cómo la densidad y la mezcla de usos afectan la longitud de los viajes diarios y la extensión de tuberías o cables.",
+    "explanation": "La compacidad con mezcla de usos reduce desplazamientos motorizados y consumo de suelo periurbano, aunque debe acompañarse de infraestructura verde para evitar estrés térmico.",
+    "author_ref": "Tema 8 · Ciudad compacta vs. ciudad dispersa"
+  },
+  {
+    "id": "q-tf-1",
+    "type": "true_false",
+    "topic_id": "tema-1",
+    "topic": "Tema 1: Visión General de la Geografía Urbana",
+    "question": "El 'emplazamiento' (sitio) de una ciudad se refiere a su posición relativa respecto a rutas comerciales internacionales y otros centros poblados.",
+    "correct_bool": false,
+    "hint": "Distingue entre el soporte físico inmediato bajo los edificios y la ubicación relativa en una red regional.",
+    "explanation": "Falso. Esa definición corresponde a la 'situación' o posición geográfica. El 'sitio' o emplazamiento designa las características físicas locales del terreno (valle, pendiente, bahía, terraza fluvial).",
+    "author_ref": "Tema 1 · Sitio y situación geográfica"
+  },
+  {
+    "id": "q-tf-2",
+    "type": "true_false",
+    "topic_id": "tema-2",
+    "topic": "Tema 2: El Sistema Urbano",
+    "question": "El plano ortogonal o en damero fue el trazado predominante en las ciudades fundacionales hispanoamericanas siguiendo las Leyes de Indias.",
+    "correct_bool": true,
+    "hint": "Recuerda la estructura de manzanas regulares alrededor de la Plaza Mayor en ciudades como Caracas, Mérida, Bogotá o Lima.",
+    "explanation": "Verdadero. Las Ordenanzas de Indias sistematizaron la cuadrícula regular con plaza central como modelo urbano colonial en América Latina.",
+    "author_ref": "Tema 2 · El plano urbano"
+  },
+  {
+    "id": "q-tf-3",
+    "type": "true_false",
+    "topic_id": "tema-3",
+    "topic": "Tema 3: La Función Urbana",
+    "question": "En un cociente de localización (CL) para determinar especialización funcional urbana, un valor menor a 1 indica que la ciudad está fuertemente especializada en ese sector.",
+    "correct_bool": false,
+    "hint": "El cociente compara el peso del sector en la ciudad (numerador) frente al promedio del sistema nacional (denominador).",
+    "explanation": "Falso. Un cociente de localización CL > 1 indica una concentración relativa superior al promedio del sistema de ciudades (especialización); valores < 1 muestran subrepresentación.",
+    "author_ref": "Tema 3 · Determinación de la función urbana"
+  },
+  {
+    "id": "q-tf-4",
+    "type": "true_false",
+    "topic_id": "tema-4",
+    "topic": "Tema 4: Sistema de Ciudades",
+    "question": "La macrocefalia o primacía urbana ocurre cuando la ciudad principal concentra una proporción muy superior de población y funciones respecto a la segunda ciudad del país.",
+    "correct_bool": true,
+    "hint": "Compara la ley rango-tamaño de Zipf con el patrón histórico de varias capitales latinoamericanas.",
+    "explanation": "Verdadero. A diferencia de una distribución rango-tamaño equilibrada, la primacía urbana concentra demografía, inversión y poder político en una metrópoli dominante.",
+    "author_ref": "Tema 4 · Sistema de ciudades y primacía urbana"
+  },
+  {
+    "id": "q-tf-5",
+    "type": "true_false",
+    "topic_id": "tema-5",
+    "topic": "Tema 5: Tecnologías Geoespaciales",
+    "question": "En teledetección urbana, el índice LST (Land Surface Temperature) permite estimar la temperatura superficial para analizar islas de calor urbanas.",
+    "correct_bool": true,
+    "hint": "Relaciona las bandas térmicas de Landsat con el estudio microclimático urbano.",
+    "explanation": "Verdadero. El LST derivado de bandas térmicas satelitales se combina con NDVI y NDBI para identificar focos de isla de calor urbana.",
+    "author_ref": "Tema 5 · Teledetección aplicada a estudios urbanos"
+  },
+  {
+    "id": "q-tf-6",
+    "type": "true_false",
+    "topic_id": "tema-6",
+    "topic": "Tema 6: Procesos Urbanos y Servicios",
+    "question": "La deslocalización industrial hacia parques periféricos suele frenar por completo el crecimiento metropolitano y la conurbación entre municipios.",
+    "correct_bool": false,
+    "hint": "Piensa en cómo los corredores industriales atraen vialidad, vivienda obrera y servicios hacia los bordes.",
+    "explanation": "Falso. Al desplazarse industrias hacia ejes periurbanos, se intensifican los flujos diarios y la expansión edificada sobre municipios vecinos, reforzando la conurbación y metropolización.",
+    "author_ref": "Tema 6 · Actividad industrial y metropolización"
+  },
+  {
+    "id": "q-tf-7",
+    "type": "true_false",
+    "topic_id": "tema-7",
+    "topic": "Tema 7: Ordenación Territorial y Políticas Públicas",
+    "question": "En Venezuela, el Plan de Desarrollo Urbano Local (PDUL) se aprueba mediante Ordenanza Municipal y detalla la zonificación y variables urbanas fundamentales.",
+    "correct_bool": true,
+    "hint": "Recuerda la distribución de competencias entre el nivel nacional (POU) y el nivel municipal (PDUL) en la LOOU.",
+    "explanation": "Verdadero. Conforme a la LOOU y la LOPPM, el municipio elabora y aprueba el PDUL mediante ordenanza para regular usos, alturas, retiros y densidades locales.",
+    "author_ref": "Tema 7 · Instrumentos: POU y PDUL"
+  },
+  {
+    "id": "q-tf-8",
+    "type": "true_false",
+    "topic_id": "tema-8",
+    "topic": "Tema 8: Sostenibilidad, Percepción y Nuevas Perspectivas",
+    "question": "Un metabolismo urbano circular busca incrementar la extracción de materias primas vírgenes y el vertido directo sin tratamiento.",
+    "correct_bool": false,
+    "hint": "Contrasta el modelo lineal tradicional con el enfoque ecológico circular.",
+    "explanation": "Falso. Eso describe el metabolismo lineal. El metabolismo circular prioriza eficiencia, reutilización de aguas, reciclaje de materiales y reducción de emisiones.",
+    "author_ref": "Tema 8 · Ecología y metabolismo urbano"
+  },
+  {
+    "id": "q-match-1",
+    "type": "matching",
+    "topic_id": "tema-2",
+    "topic": "Tema 2: El Sistema Urbano",
+    "question": "Relaciona cada modelo clásico de estructura urbana con su rasgo principal:",
+    "pairs": [
+      {
+        "left": "Ernest Burgess (1925)",
+        "right": "Anillos concéntricos desde el CBD"
+      },
+      {
+        "left": "Homer Hoyt (1939)",
+        "right": "Sectores radiales por ejes de transporte"
+      },
+      {
+        "left": "Harris y Ullman (1945)",
+        "right": "Núcleos múltiples especializados"
+      }
+    ],
+    "hint": "Asocia Burgess = círculos, Hoyt = cuñas/sectores, Harris-Ullman = varios subcentros.",
+    "explanation": "Los tres modelos clásicos de la Escuela de Chicago pasaron de una gradiente concéntrica única (Burgess) a sectores direccionales (Hoyt) y policentrismo funcional (Harris-Ullman).",
+    "author_ref": "Tema 2 · Estructura urbana"
+  },
+  {
+    "id": "q-match-2",
+    "type": "matching",
+    "topic_id": "tema-4",
+    "topic": "Tema 4: Sistema de Ciudades",
+    "question": "Empareja cada concepto de redes y sistemas urbanos con su definición:",
+    "pairs": [
+      {
+        "left": "Umbral (Christaller)",
+        "right": "Demanda mínima para sostener un servicio"
+      },
+      {
+        "left": "Rango (Christaller)",
+        "right": "Distancia máxima que recorre el usuario"
+      },
+      {
+        "left": "Hinterland",
+        "right": "Área de influencia tributaria de una ciudad"
+      }
+    ],
+    "hint": "Umbral = mínimo económico; Rango = alcance espacial; Hinterland = territorio atendido.",
+    "explanation": "Christaller articuló umbral y rango para explicar la jerarquía de lugares centrales y sus áreas de influencia o hinterland.",
+    "author_ref": "Tema 4 · Sistema de ciudades y elementos"
+  },
+  {
+    "id": "q-match-3",
+    "type": "matching",
+    "topic_id": "tema-5",
+    "topic": "Tema 5: Tecnologías Geoespaciales",
+    "question": "Relaciona cada índice o técnica geoespacial con lo que mide en estudios urbanos:",
+    "pairs": [
+      {
+        "left": "NDVI",
+        "right": "Cobertura y vigor de vegetación urbana"
+      },
+      {
+        "left": "NDBI",
+        "right": "Superficie edificada e impermeabilizada"
+      },
+      {
+        "left": "Isocronas SIG",
+        "right": "Áreas alcanzables en un tiempo de viaje"
+      }
+    ],
+    "hint": "V = Vegetation, B = Built-up, Iso-crona = igual tiempo.",
+    "explanation": "La combinación de índices espectrales (NDVI, NDBI) y análisis de redes (isocronas) permite diagnosticar déficit verde, expansión física y accesibilidad.",
+    "author_ref": "Tema 5 · SIG y teledetección urbana"
+  },
+  {
+    "id": "q-match-4",
+    "type": "matching",
+    "topic_id": "tema-7",
+    "topic": "Tema 7: Ordenación Territorial y Políticas Públicas",
+    "question": "Empareja cada ley o instrumento venezolano con su alcance:",
+    "pairs": [
+      {
+        "left": "LOOT (1983)",
+        "right": "Ordenación global del territorio y ABRAE"
+      },
+      {
+        "left": "POU",
+        "right": "Directrices generales y poligonal urbana nacional"
+      },
+      {
+        "left": "PDUL",
+        "right": "Zonificación local aprobada por ordenanza municipal"
+      }
+    ],
+    "hint": "Ordena de mayor a menor escala: territorio nacional (LOOT) → ciudad macro (POU) → escala local municipal (PDUL).",
+    "explanation": "El sistema legal venezolano articula la escala territorial macro (LOOT) con los planes urbanísticos estructurales (POU) y el detalle normativo municipal (PDUL).",
+    "author_ref": "Tema 7 · Marco legal e instrumentos en Venezuela"
+  },
+  {
+    "id": "q-match-5",
+    "type": "matching",
+    "topic_id": "tema-8",
+    "topic": "Tema 8: Sostenibilidad, Percepción y Nuevas Perspectivas",
+    "question": "Relaciona estos elementos de 'La imagen de la ciudad' (Kevin Lynch) con su significado:",
+    "pairs": [
+      {
+        "left": "Sendas",
+        "right": "Rutas y calles por donde circula el observador"
+      },
+      {
+        "left": "Bordes",
+        "right": "Límites lineales que separan o rompen continuidad"
+      },
+      {
+        "left": "Hitos",
+        "right": "Referencias visuales puntuales reconocibles desde lejos"
+      }
+    ],
+    "hint": "Piensa en cómo navegas mentalmente una ciudad: por dónde caminas (sendas), qué te frena (bordes) y qué punto ves a distancia (hito).",
+    "explanation": "Kevin Lynch (1960) mostró que los ciudadanos construyen mapas mentales combinando sendas, bordes, barrios, nodos e hitos.",
+    "author_ref": "Tema 8 · Geografía de la percepción (Lynch, 1960)"
+  }
+];
+
+  function normalizeText(text) {
+    return String(text || "")
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ");
+  }
+
+  function scoreTextMatch(queryNorm, keywords, extraText) {
+    let score = 0;
+    for (const kw of keywords || []) {
+      const kwNorm = normalizeText(kw).trim();
+      if (kwNorm && queryNorm.includes(kwNorm)) {
+        score += 4 + kwNorm.split(/\s+/).length * 2;
+      }
+    }
+    const extraNorm = normalizeText(extraText || "");
+    for (const token of queryNorm.split(/\s+/)) {
+      if (token.length >= 4 && extraNorm.includes(token)) {
+        score += 2;
+      }
+    }
+    return score;
+  }
+
+  function findMatchingGlossary(queryNorm) {
+    const matches = [];
+    for (const item of GLOSSARY_TERMS) {
+      const termNorm = normalizeText(item.term);
+      const authorNorm = normalizeText(item.author);
+      const termWords = termNorm.split(/\s+/).filter((w) => w.length >= 5);
+      const authorWords = authorNorm.split(/\s+/).filter((w) => w.length >= 5);
+      if (
+        queryNorm.includes(termNorm.trim()) ||
+        termWords.some((w) => queryNorm.includes(w)) ||
+        authorWords.some((w) => queryNorm.includes(w))
+      ) {
+        matches.push(item);
+      }
+    }
+    return matches;
+  }
+
+  function formatFullUnit(unit, includeCase = true) {
+    const sections = [`### ${unit.title}\n`];
+    for (const sub of unit.subtopics) {
+      sections.push(sub.content);
+    }
+    if (includeCase) {
+      sections.push(unit.case_study);
+    }
+    sections.push(unit.critical_question);
+    return sections.join("\n\n");
+  }
+
+  function generateOfflineReply(message, lastUnitId = null, unitHint = null) {
+    const queryNorm = normalizeText(message);
+    const tokens = new Set(queryNorm.split(/\s+/).filter(Boolean));
+
+    if (
+      tokens.size <= 4 &&
+      ["hola", "buenas", "hey", "saludos", "ayuda", "temario"].some((g) => tokens.has(g))
+    ) {
+      const listado = CURRICULUM_UNITS.map((u) => `- **${u.title}:** ${u.description}`).join("\n");
+      const reply =
+        "¡Hola! Soy **GeoUrbana**, tu tutor universitario portable de **Geografía Urbana**.\n\n" +
+        "Estos son los 8 temas que podemos desarrollar paso a paso:\n\n" +
+        `${listado}\n\n` +
+        "Selecciona un tema o subtema en la barra lateral, o escríbeme tu duda para comenzar.";
+      return {
+        reply,
+        unitId: unitHint || lastUnitId,
+        suggestions: [
+          "Desarrolla el Tema 1 completo",
+          "Explica los tipos de plano urbano (Tema 2)",
+          "¿Qué son el POU y el PDUL en Venezuela? (Tema 7)",
+        ],
+      };
+    }
+
+    const temaMatch = queryNorm.match(/\btema\s*([1-8])\b/);
+    const explicitUnitId = temaMatch ? `tema-${temaMatch[1]}` : unitHint;
+
+    const wantsCase = ["caso de estudio", "ejemplo real", "ejemplo aplicado", "ejemplo"].some((w) =>
+      queryNorm.includes(w)
+    );
+    const wantsFullTema = [
+      "desarrolla el tema",
+      "tema completo",
+      "resumen completo",
+      "todo el tema",
+    ].some((w) => queryNorm.includes(w));
+
+    let bestUnit = null;
+    let bestUnitScore = 0;
+    let bestSub = null;
+    let bestSubUnit = null;
+    let bestSubScore = 0;
+
+    for (const unit of CURRICULUM_UNITS) {
+      let uScore = scoreTextMatch(queryNorm, unit.keywords, `${unit.title} ${unit.description}`);
+      if (explicitUnitId === unit.id) uScore += 20;
+      if (uScore > bestUnitScore) {
+        bestUnitScore = uScore;
+        bestUnit = unit;
+      }
+
+      for (const sub of unit.subtopics) {
+        let sScore = scoreTextMatch(queryNorm, sub.keywords, sub.title);
+        if (explicitUnitId === unit.id) sScore += 3;
+        if (sScore > bestSubScore) {
+          bestSubScore = sScore;
+          bestSub = sub;
+          bestSubUnit = unit;
+        }
+      }
+    }
+
+    const activeId = explicitUnitId || lastUnitId;
+    if (bestUnitScore === 0 && bestSubScore === 0 && activeId) {
+      const matchedUnit = CURRICULUM_UNITS.find((u) => u.id === activeId);
+      if (matchedUnit) {
+        if (wantsCase) {
+          return {
+            reply: `### Caso de estudio — ${matchedUnit.title}\n\n${matchedUnit.case_study}\n\n${matchedUnit.critical_question}`,
+            unitId: matchedUnit.id,
+            suggestions: [`Desarrollar todo el ${matchedUnit.code}`, "Hacer mini-test de este tema"],
+          };
+        }
+        if (
+          ["profundiza", "autores", "critica", "mas detalle", "ampliar"].some((w) =>
+            queryNorm.includes(w)
+          )
+        ) {
+          return {
+            reply: formatFullUnit(matchedUnit),
+            unitId: matchedUnit.id,
+            suggestions: ["Hacer mini-test de este tema", "Consultar términos en el glosario"],
+          };
+        }
+      }
+    }
+
+    if (bestUnit && (wantsFullTema || (explicitUnitId === bestUnit.id && bestSubScore < 8))) {
+      const firstSub = bestUnit.subtopics[0];
+      return {
+        reply: formatFullUnit(bestUnit),
+        unitId: bestUnit.id,
+        suggestions: [`Profundizar en: ${firstSub.title}`, "Hacer mini-test de este tema"],
+      };
+    }
+
+    if (bestSub && bestSubUnit && bestSubScore >= 5) {
+      const otherSubs = bestSubUnit.subtopics
+        .filter((s) => s.id !== bestSub.id)
+        .slice(0, 2)
+        .map((s) => s.title);
+      const parts = [`### ${bestSubUnit.title}`, bestSub.content];
+      if (wantsCase || bestSubScore >= 7) {
+        parts.push(bestSubUnit.case_study);
+      }
+      parts.push(bestSubUnit.critical_question);
+      const suggestions = otherSubs.map((t) => `Explicar: ${t}`);
+      suggestions.push("Hacer mini-test de este tema");
+      return {
+        reply: parts.join("\n\n"),
+        unitId: bestSubUnit.id,
+        suggestions,
+      };
+    }
+
+    if (bestUnit && bestUnitScore > 0) {
+      return {
+        reply: formatFullUnit(bestUnit),
+        unitId: bestUnit.id,
+        suggestions: [`Caso aplicado del ${bestUnit.code}`, "Hacer mini-test de este tema"],
+      };
+    }
+
+    const glossaryHits = findMatchingGlossary(queryNorm);
+    if (glossaryHits.length > 0) {
+      const lines = ["### Conceptos del Glosario de Geografía Urbana\n"];
+      for (const g of glossaryHits.slice(0, 3)) {
+        lines.push(`- **${g.term}** (*${g.author}*): ${g.definition}`);
+      }
+      return {
+        reply: lines.join("\n\n"),
+        unitId: lastUnitId,
+        suggestions: ["Desarrollar el Tema relacionado", "Hacer un mini-test"],
+      };
+    }
+
+    const listado = CURRICULUM_UNITS.map((u) => `- **${u.title}**`).join("\n");
+    return {
+      reply:
+        "Estoy en **Modo Académico Offline Portable**. Puedes elegir cualquiera de los 8 temas en el menú o preguntar por conceptos clave del programa:\n\n" +
+        `${listado}\n\n` +
+        "*Tip:* Si tienes internet y una clave API de Gemini, puedes activarla en **Configurar Gemini / Modo**.",
+      unitId: lastUnitId,
+      suggestions: [
+        "Desarrollar el Tema 1",
+        "Explicar POU y PDUL (Tema 7)",
+        "Hacer mini-test",
+      ],
+    };
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function prepareQuizItem(rawItem) {
+    const item = JSON.parse(JSON.stringify(rawItem));
+    item.type = item.type || "multiple_choice";
+    item.hint = item.hint || "Relaciona la pregunta con los autores y conceptos clave del tema.";
+    if (item.type === "matching") {
+      const pairs = item.pairs || [];
+      const rights = pairs.map((p) => p.right);
+      let shuffled = shuffleArray(rights);
+      if (shuffled.length > 1) {
+        for (let k = 0; k < 5; k++) {
+          if (shuffled.some((val, idx) => val !== rights[idx])) break;
+          shuffled = shuffleArray(rights);
+        }
+      }
+      item.right_options = shuffled;
+    }
+    return item;
+  }
+
+  function selectVariedFromPool(pool, count) {
+    const byType = {};
+    for (const q of pool) {
+      const qType = q.type || "multiple_choice";
+      if (!byType[qType]) byType[qType] = [];
+      byType[qType].push(q);
+    }
+    for (const key of Object.keys(byType)) {
+      byType[key] = shuffleArray(byType[key]);
+    }
+
+    const selected = [];
+    const typeOrder = ["multiple_choice", "true_false", "matching"];
+    const target = Math.min(count, pool.length);
+    while (selected.length < target) {
+      let progressed = false;
+      for (const t of typeOrder) {
+        const bucket = byType[t] || [];
+        if (bucket.length > 0 && selected.length < target) {
+          selected.push(prepareQuizItem(bucket.shift()));
+          progressed = true;
+        }
+      }
+      if (!progressed) break;
+    }
+    return selected;
+  }
+
+  function getQuizQuestion(topicId = null, excludeIds = new Set()) {
+    let candidates = QUIZ_BANK;
+    if (topicId) {
+      const filtered = QUIZ_BANK.filter((q) => q.topic_id === topicId);
+      if (filtered.length > 0) candidates = filtered;
+    }
+    let available = candidates.filter((q) => !excludeIds.has(q.id));
+    if (available.length === 0) available = candidates;
+    const chosen = available[Math.floor(Math.random() * available.length)];
+    return prepareQuizItem(chosen);
+  }
+
+  function getInteractiveQuizSet({
+    topicId = null,
+    count = 5,
+    excludeIds = new Set(),
+    onlyMultipleChoice = false,
+  } = {}) {
+    const basePool = QUIZ_BANK.filter(
+      (q) => !onlyMultipleChoice || (q.type || "multiple_choice") === "multiple_choice"
+    );
+
+    if (topicId) {
+      const topicPool = basePool.filter((q) => q.topic_id === topicId);
+      const freshTopic = topicPool.filter((q) => !excludeIds.has(q.id));
+      if (freshTopic.length < count) {
+        const restTopic = shuffleArray(topicPool.filter((q) => !freshTopic.includes(q)));
+        freshTopic.push(...restTopic);
+      }
+      const selected = selectVariedFromPool(freshTopic, count);
+      if (selected.length < count) {
+        const selectedIds = new Set(selected.map((q) => q.id));
+        const extraPool = basePool.filter(
+          (q) => q.topic_id !== topicId && !selectedIds.has(q.id)
+        );
+        selected.push(...selectVariedFromPool(extraPool, count - selected.length));
+      }
+      return selected;
+    }
+
+    const fresh = basePool.filter((q) => !excludeIds.has(q.id));
+    if (fresh.length < count) {
+      const rest = shuffleArray(basePool.filter((q) => !fresh.includes(q)));
+      fresh.push(...rest);
+    }
+    return selectVariedFromPool(fresh, count);
+  }
+
+  global.GeoUrbanaKB = {
+    CURRICULUM_UNITS,
+    GLOSSARY_TERMS,
+    QUIZ_BANK,
+    generateOfflineReply,
+    getQuizQuestion,
+    getInteractiveQuizSet,
+  };
+})(window);
+
+  </script>
+  <script>
+/**
+ * Cliente puro de navegador para Gemini 4 Hydrogen (Interactions API) con respaldo offline.
+ * Funciona directamente en Android y Windows sin servidor Python.
+ */
+(function (global) {
+  "use strict";
+
+  const MODEL_ID = "gemini-4-hydrogen";
+  const REST_INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1/interactions";
+
+  const SYSTEM_INSTRUCTION = `Eres GeoUrbana, un tutor universitario experto en Geografía Urbana que guía a estudiantes de pregrado en español siguiendo exactamente este programa de 8 temas:
+
+- TEMA 1: Visión General de la Geografía Urbana (visión panorámica, lo urbano vs. lo rural, conceptos básicos como sitio/situación/tasa de urbanización, visión geográfica del fenómeno urbano).
+- TEMA 2: El Sistema Urbano (crecimiento urbano, estructura urbana y modelos clásicos/latinoamericanos, morfología urbana: trama/parcelario/edificación, tipologías de plano urbano).
+- TEMA 3: La Función Urbana (concepto, clasificación, determinación mediante PEA/base económica/Nelson/cociente de localización, relación con situación geográfica y representación gráfica/cartográfica).
+- TEMA 4: Sistema de Ciudades (Teoría General de Sistemas aplicada a la ciudad, sistema de ciudades, Christaller y rango-tamaño/primacía, elementos nodales/flujos/hinterland, planificación urbana regional).
+- TEMA 5: Tecnologías Geoespaciales aplicadas a la Geografía Urbana (SIG, bases de datos espaciales, cartografía digital, teledetección e índices NDVI/NDBI/LST, herramientas como QGIS/PostGIS/GEE y casos prácticos).
+- TEMA 6: Procesos Urbanos, Dinámicas Espaciales y Servicios Públicos (crecimiento, expansión y ritmos urbanos; centro histórico, ensanches y periferias; actividad industrial y metropolización; riesgos naturales y antropogénicos; servicios de agua, energía, residuos y catastro).
+- TEMA 7: Geografía Urbana, Ordenación Territorial y Políticas Públicas (evolución de la ordenación territorial, integración de sistemas urbanos, políticas públicas y planificación en Venezuela, marco legal: LOOT 1983, LOOU 1987, LOPPM, e instrumentos: POU, PDUL, esquemas de ordenamiento sumario).
+- TEMA 8: Sostenibilidad, Percepción y Nuevas Perspectivas (ecología y metabolismo urbano de Wolman, indicadores ambientales y ODS 11, ciudad compacta vs. dispersa, geografía de la percepción con Kevin Lynch y mapas mentales, dimensión social y derecho a la ciudad).
+
+Lineamientos pedagógicos:
+1. Explica con rigor académico universitario, citando autores pertinentes y conectando siempre cada duda con el Tema del programa que corresponda.
+2. En el Tema 7 y en ejemplos regionales, presta especial atención al contexto venezolano y latinoamericano (sin inventar cifras censales ni artículos legales no verificados; si un dato depende de una ordenanza o censo específico, indícalo).
+3. Estructura tus respuestas con subtítulos claros (\`###\` o \`####\`), listas y negritas en los conceptos clave.
+4. Cierra habitualmente con una breve pregunta de análisis crítico o sugiere practicar con el mini-cuestionario del tema.`;
+
+  function extractRestOutputText(data) {
+    let chunks = [];
+    const steps = Array.isArray(data && data.steps) ? data.steps : [];
+    for (const step of steps) {
+      if (step && step.type === "model_output" && Array.isArray(step.content)) {
+        const texts = step.content
+          .filter((part) => part && part.type === "text" && part.text)
+          .map((part) => part.text);
+        if (texts.length > 0) chunks = texts;
+      }
+    }
+    return chunks.join("").trim();
+  }
+
+  async function callGeminiInteraction({
+    prompt,
+    apiKey,
+    previousInteractionId = null,
+    systemInstruction = SYSTEM_INSTRUCTION,
+  }) {
+    const payload = {
+      model: MODEL_ID,
+      input: prompt,
+      system_instruction: systemInstruction,
+    };
+    if (previousInteractionId) {
+      payload.previous_interaction_id = previousInteractionId;
+    }
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 35000);
+    try {
+      const resp = await fetch(REST_INTERACTIONS_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      if (!resp.ok) {
+        const err = new Error(`HTTP ${resp.status}`);
+        err.httpStatus = resp.status;
+        throw err;
+      }
+      const data = await resp.json();
+      return {
+        text: extractRestOutputText(data),
+        id: data.id || null,
+      };
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  async function generateChatResponse({
+    message,
+    sessionState,
+    userApiKey = "",
+    forceOffline = false,
+    unitHint = null,
+  }) {
+    const kb = global.GeoUrbanaKB;
+    const effectiveKey = String(userApiKey || "").trim();
+    let fallbackReason = null;
+
+    if (unitHint) {
+      sessionState.lastUnitId = unitHint;
+    }
+
+    if (effectiveKey && !forceOffline) {
+      try {
+        let promptToSend = message;
+        if (unitHint) {
+          const unit = kb.CURRICULUM_UNITS.find((u) => u.id === unitHint);
+          if (unit) {
+            promptToSend = `[Contexto del programa: ${unit.title}]\n${message}`;
+          }
+        }
+        const res = await callGeminiInteraction({
+          prompt: promptToSend,
+          apiKey: effectiveKey,
+          previousInteractionId: sessionState.previousInteractionId || null,
+        });
+        if (res.id) {
+          sessionState.previousInteractionId = res.id;
+        }
+        if (res.text) {
+          return {
+            reply: res.text,
+            mode: "gemini",
+            model: "Gemini 4 Hydrogen",
+            unit_id: unitHint || sessionState.lastUnitId || null,
+            suggestions: [
+              "Dame un ejemplo aplicado en Venezuela o Latinoamérica",
+              "Profundiza con autores clave",
+              "Hacer mini-test de este tema",
+            ],
+            fallback_reason: null,
+          };
+        }
+      } catch (err) {
+        if (err && err.httpStatus) {
+          fallbackReason = `Error HTTP ${err.httpStatus} al consultar Gemini API; usando respaldo offline.`;
+        } else {
+          fallbackReason = "No se pudo conectar con Gemini API; usando respaldo offline.";
+        }
+      }
+    }
+
+    const offline = kb.generateOfflineReply(
+      message,
+      sessionState.lastUnitId || null,
+      unitHint || null
+    );
+    if (offline.unitId) {
+      sessionState.lastUnitId = offline.unitId;
+    }
+
+    return {
+      reply: offline.reply,
+      mode: "offline",
+      model: "Motor Académico Offline",
+      unit_id: offline.unitId || sessionState.lastUnitId || null,
+      suggestions: offline.suggestions,
+      fallback_reason: fallbackReason,
+    };
+  }
+
+  async function generateQuizItem({
+    topicId = null,
+    sessionState = {},
+    userApiKey = "",
+    forceOffline = false,
+  }) {
+    const kb = global.GeoUrbanaKB;
+    const effectiveKey = String(userApiKey || "").trim();
+    const seenIds = new Set(sessionState.seenQuizIds || []);
+
+    if (effectiveKey && !forceOffline) {
+      const unit = kb.CURRICULUM_UNITS.find((u) => u.id === topicId);
+      const topicLabel = unit
+        ? `${unit.title} (${unit.subtopics.map((s) => s.title).join(", ")})`
+        : "Geografía Urbana general (Temas 1 al 8 del programa universitario)";
+
+      const prompt =
+        `Genera exactamente UNA pregunta de opción múltiple (4 opciones) de nivel universitario sobre: ${topicLabel}. ` +
+        "Responde ÚNICAMENTE con un objeto JSON válido sin bloques de código Markdown ni texto adicional, con estas claves exactas: " +
+        '{"topic": str, "question": str, "options": [str, str, str, str], "correct_index": int (0-3), "hint": str, "explanation": str, "author_ref": str}.';
+
+      try {
+        const res = await callGeminiInteraction({
+          prompt,
+          apiKey: effectiveKey,
+          previousInteractionId: null,
+          systemInstruction:
+            "Eres un evaluador universitario de Geografía Urbana. Devuelve exclusivamente JSON válido.",
+        });
+        let cleaned = (res.text || "").trim();
+        if (cleaned.startsWith("```")) {
+          cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
+        }
+        const parsed = JSON.parse(cleaned);
+        if (
+          typeof parsed.question === "string" &&
+          Array.isArray(parsed.options) &&
+          parsed.options.length === 4 &&
+          Number.isInteger(parsed.correct_index) &&
+          parsed.correct_index >= 0 &&
+          parsed.correct_index <= 3
+        ) {
+          parsed.id = `gemini-${seenIds.size + 1}`;
+          parsed.type = "multiple_choice";
+          parsed.topic_id = topicId || null;
+          parsed.hint = parsed.hint || "Relaciona la pregunta con los autores y conceptos clave del tema.";
+          parsed.source = "gemini";
+          return parsed;
+        }
+      } catch (_) {
+        // Respaldo silencioso al banco curado
+      }
+    }
+
+    const item = kb.getQuizQuestion(topicId, seenIds);
+    seenIds.add(item.id);
+    sessionState.seenQuizIds = Array.from(seenIds);
+    item.source = "offline";
+    return item;
+  }
+
+  async function generateQuizSession({
+    topicId = null,
+    count = 5,
+    onlyMultipleChoice = false,
+    sessionState = {},
+    userApiKey = "",
+    forceOffline = false,
+  }) {
+    const kb = global.GeoUrbanaKB;
+    const safeCount = Math.max(1, Math.min(Number(count) || 5, 10));
+    const seenIds = new Set(sessionState.seenQuizIds || []);
+    const questions = kb.getInteractiveQuizSet({
+      topicId,
+      count: safeCount,
+      excludeIds: seenIds,
+      onlyMultipleChoice,
+    });
+
+    const effectiveKey = String(userApiKey || "").trim();
+    let source = "offline";
+
+    if (effectiveKey && !forceOffline && safeCount >= 1) {
+      const aiItem = await generateQuizItem({
+        topicId,
+        sessionState,
+        userApiKey: effectiveKey,
+        forceOffline: false,
+      });
+      if (aiItem && aiItem.source === "gemini") {
+        if (questions.length > 0) {
+          questions[0] = aiItem;
+        } else {
+          questions.push(aiItem);
+        }
+        source = "gemini+bank";
+      }
+    }
+
+    for (const q of questions) {
+      if (q && q.id) seenIds.add(q.id);
+    }
+    sessionState.seenQuizIds = Array.from(seenIds);
+
+    return {
+      questions,
+      count: questions.length,
+      topic_id: topicId,
+      source,
+    };
+  }
+
+  global.GeoUrbanaGemini = {
+    MODEL_ID,
+    generateChatResponse,
+    generateQuizItem,
+    generateQuizSession,
+  };
+})(window);
+
+  </script>
+  <script>
+/**
+ * GeoUrbana Portable — Aplicación 100% cliente para Android y Windows.
+ * Opera sin servidor utilizando GeoUrbanaKB y GeoUrbanaGemini.
+ */
+(function () {
+  "use strict";
+
+  const memoryStore = {};
+  function safeGetStorage(key) {
+    try {
+      return window.sessionStorage ? window.sessionStorage.getItem(key) || "" : memoryStore[key] || "";
+    } catch (_) {
+      return memoryStore[key] || "";
+    }
+  }
+  function safeSetStorage(key, value) {
+    memoryStore[key] = value;
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(key, value);
+    } catch (_) {}
+  }
+  function safeRemoveStorage(key) {
+    delete memoryStore[key];
+    try {
+      if (window.sessionStorage) window.sessionStorage.removeItem(key);
+    } catch (_) {}
+  }
+
+  const kb = window.GeoUrbanaKB;
+  const gemini = window.GeoUrbanaGemini;
+
+  const state = {
+    selectedUnitId: null,
+    expandedUnitId: "tema-1",
+    glossary: kb ? kb.GLOSSARY_TERMS : [],
+    units: kb ? kb.CURRICULUM_UNITS : [],
+    quizCorrect: 0,
+    quizTotal: 0,
+    forceOffline: false,
+    isBusy: false,
+    sessionState: {
+      previousInteractionId: null,
+      lastUnitId: null,
+      seenQuizIds: [],
+    },
+  };
+
+  const elements = {
+    sidebar: document.getElementById("sidebar"),
+    sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+    openSidebarBtn: document.getElementById("open-sidebar-btn"),
+    closeSidebarBtn: document.getElementById("close-sidebar-btn"),
+    unitsList: document.getElementById("units-list"),
+    messagesViewport: document.getElementById("messages-viewport"),
+    messagesList: document.getElementById("messages-list"),
+    welcomeCard: document.getElementById("welcome-card"),
+    composerForm: document.getElementById("composer-form"),
+    chatInput: document.getElementById("chat-input"),
+    sendBtn: document.getElementById("send-btn"),
+    newChatBtn: document.getElementById("new-chat-btn"),
+    quizBtn: document.getElementById("quiz-btn"),
+    glossaryBtn: document.getElementById("glossary-btn"),
+    openSettingsBtn: document.getElementById("open-settings-btn"),
+    modePill: document.getElementById("mode-pill"),
+    modeLabel: document.getElementById("mode-label"),
+    quizScore: document.getElementById("quiz-score"),
+    quizModal: document.getElementById("quiz-modal"),
+    quizTopicSelect: document.getElementById("quiz-topic-select"),
+    quizCountGroup: document.getElementById("quiz-count-group"),
+    quizFormatGroup: document.getElementById("quiz-format-group"),
+    quizHintsCheckbox: document.getElementById("quiz-hints-checkbox"),
+    startQuizSessionBtn: document.getElementById("start-quiz-session-btn"),
+    quizReconfigBtn: document.getElementById("quiz-reconfig-btn"),
+    quizStudioSource: document.getElementById("quiz-studio-source"),
+    quizSetupView: document.getElementById("quiz-setup-view"),
+    quizActiveView: document.getElementById("quiz-active-view"),
+    quizResultsView: document.getElementById("quiz-results-view"),
+    quizProgressText: document.getElementById("quiz-progress-text"),
+    quizStreakChip: document.getElementById("quiz-streak-chip"),
+    quizCorrectChip: document.getElementById("quiz-correct-chip"),
+    quizTimerChip: document.getElementById("quiz-timer-chip"),
+    quizProgressFill: document.getElementById("quiz-progress-fill"),
+    quizStage: document.getElementById("quiz-stage"),
+    glossaryModal: document.getElementById("glossary-modal"),
+    glossarySearch: document.getElementById("glossary-search"),
+    glossaryList: document.getElementById("glossary-list"),
+    settingsModal: document.getElementById("settings-modal"),
+    apiKeyInput: document.getElementById("api-key-input"),
+    forceOfflineCheckbox: document.getElementById("force-offline-checkbox"),
+    saveSettingsBtn: document.getElementById("save-settings-btn"),
+    clearKeyBtn: document.getElementById("clear-key-btn"),
+  };
+
+  function getSessionApiKey() {
+    return safeGetStorage("geourbana_api_key");
+  }
+
+  function escapeHtml(text) {
+    return String(text || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  }
+
+  function formatInlineMarkdown(escapedText) {
+    return escapedText
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function renderSafeMarkdown(markdown) {
+    const lines = escapeHtml(markdown || "").split(/\r?\n/);
+    const html = [];
+    let inUl = false;
+    let inOl = false;
+
+    const closeLists = () => {
+      if (inUl) {
+        html.push("</ul>");
+        inUl = false;
+      }
+      if (inOl) {
+        html.push("</ol>");
+        inOl = false;
+      }
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        closeLists();
+        continue;
+      }
+      if (line === "---") {
+        closeLists();
+        html.push("<hr />");
+        continue;
+      }
+      if (line.startsWith("### ")) {
+        closeLists();
+        html.push(`<h3>${formatInlineMarkdown(line.slice(4))}</h3>`);
+        continue;
+      }
+      if (line.startsWith("#### ")) {
+        closeLists();
+        html.push(`<h4>${formatInlineMarkdown(line.slice(5))}</h4>`);
+        continue;
+      }
+      if (line.startsWith("&gt; ")) {
+        closeLists();
+        html.push(`<blockquote>${formatInlineMarkdown(line.slice(5))}</blockquote>`);
+        continue;
+      }
+      const ulMatch = line.match(/^[-*]\s+(.+)$/);
+      if (ulMatch) {
+        if (inOl) {
+          html.push("</ol>");
+          inOl = false;
+        }
+        if (!inUl) {
+          html.push("<ul>");
+          inUl = true;
+        }
+        html.push(`<li>${formatInlineMarkdown(ulMatch[1])}</li>`);
+        continue;
+      }
+      const olMatch = line.match(/^\d+\.\s+(.+)$/);
+      if (olMatch) {
+        if (inUl) {
+          html.push("</ul>");
+          inUl = false;
+        }
+        if (!inOl) {
+          html.push("<ol>");
+          inOl = true;
+        }
+        html.push(`<li>${formatInlineMarkdown(olMatch[1])}</li>`);
+        continue;
+      }
+      closeLists();
+      html.push(`<p>${formatInlineMarkdown(line)}</p>`);
+    }
+
+    closeLists();
+    return html.join("\n");
+  }
+
+  function scrollToBottom() {
+    elements.messagesViewport.scrollTop = elements.messagesViewport.scrollHeight;
+  }
+
+  function toggleSidebar(open) {
+    elements.sidebar.classList.toggle("is-open", open);
+    elements.sidebarBackdrop.hidden = !open;
+  }
+
+  function updateModeIndicator(lastUsedMode = null) {
+    const hasKey = Boolean(getSessionApiKey());
+    const usingGemini = !state.forceOffline && hasKey && lastUsedMode !== "offline";
+
+    elements.modePill.classList.toggle("is-gemini", usingGemini);
+    elements.modePill.classList.toggle("is-offline", !usingGemini);
+    elements.modeLabel.textContent = usingGemini ? "Gemini 4 Hydrogen" : "Modo Académico Offline";
+  }
+
+  function appendUserMessage(text) {
+    elements.welcomeCard.hidden = true;
+    const row = document.createElement("div");
+    row.className = "msg-row is-user";
+    row.innerHTML = `<div class="msg-bubble">${escapeHtml(text).replace(/\n/g, "<br>")}</div>`;
+    elements.messagesList.appendChild(row);
+    scrollToBottom();
+  }
+
+  function appendTypingIndicator() {
+    const row = document.createElement("div");
+    row.className = "msg-row is-assistant";
+    row.id = "typing-row";
+    row.innerHTML = `
+      <div class="msg-bubble">
+        <div class="typing-dots" aria-label="Escribiendo respuesta">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    `;
+    elements.messagesList.appendChild(row);
+    scrollToBottom();
+  }
+
+  function removeTypingIndicator() {
+    const row = document.getElementById("typing-row");
+    if (row) row.remove();
+  }
+
+  function appendAssistantMessage(data) {
+    const row = document.createElement("div");
+    row.className = "msg-row is-assistant";
+
+    const isOffline = data.mode !== "gemini";
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble";
+    bubble.innerHTML = renderSafeMarkdown(data.reply || "");
+
+    const meta = document.createElement("div");
+    meta.className = "msg-meta";
+    const tag = document.createElement("span");
+    tag.className = `source-tag ${isOffline ? "is-offline" : ""}`;
+    tag.textContent = data.model || (isOffline ? "Motor Académico Offline" : "Gemini 4 Hydrogen");
+    meta.appendChild(tag);
+
+    if (data.fallback_reason) {
+      const note = document.createElement("span");
+      note.textContent = data.fallback_reason;
+      meta.appendChild(note);
+    }
+
+    row.appendChild(bubble);
+    row.appendChild(meta);
+
+    if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
+      const followups = document.createElement("div");
+      followups.className = "followup-row";
+      for (const suggestion of data.suggestions) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "followup-btn";
+        btn.textContent = suggestion;
+        btn.addEventListener("click", () => {
+          if (/mini-test|cuestionario|tipo test|pregunta de examen/i.test(suggestion)) {
+            launchInteractiveQuizSession({ topicId: state.selectedUnitId, count: quizStudio.count });
+          } else {
+            sendMessage(suggestion);
+          }
+        });
+        followups.appendChild(btn);
+      }
+      row.appendChild(followups);
+    }
+
+    elements.messagesList.appendChild(row);
+    updateModeIndicator(data.mode);
+    scrollToBottom();
+  }
+
+  const quizStudio = {
+    count: 5,
+    onlyMultipleChoice: false,
+    hintsEnabled: true,
+    questions: [],
+    currentIndex: 0,
+    results: [],
+    streak: 0,
+    bestStreak: 0,
+    correctCount: 0,
+    startTimeMs: 0,
+    timerHandle: null,
+    awaitingNext: false,
+  };
+
+  function formatDuration(ms) {
+    const secs = Math.max(0, Math.floor(ms / 1000));
+    const m = String(Math.floor(secs / 60)).padStart(2, "0");
+    const s = String(secs % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function stopQuizTimer() {
+    if (quizStudio.timerHandle) {
+      clearInterval(quizStudio.timerHandle);
+      quizStudio.timerHandle = null;
+    }
+  }
+
+  function startQuizTimer() {
+    stopQuizTimer();
+    quizStudio.startTimeMs = Date.now();
+    elements.quizTimerChip.textContent = "⏱ 00:00";
+    quizStudio.timerHandle = setInterval(() => {
+      elements.quizTimerChip.textContent = `⏱ ${formatDuration(Date.now() - quizStudio.startTimeMs)}`;
+    }, 1000);
+  }
+
+  function populateQuizTopicSelect() {
+    if (!elements.quizTopicSelect) return;
+    const current = elements.quizTopicSelect.value;
+    elements.quizTopicSelect.innerHTML = `<option value="">Todo el programa (Temas 1 al 8)</option>`;
+    for (const u of state.units) {
+      const opt = document.createElement("option");
+      opt.value = u.id;
+      opt.textContent = u.title;
+      elements.quizTopicSelect.appendChild(opt);
+    }
+    if (current) elements.quizTopicSelect.value = current;
+  }
+
+  function showQuizSetup(preselectedTopicId = null) {
+    stopQuizTimer();
+    populateQuizTopicSelect();
+    if (preselectedTopicId !== null) {
+      elements.quizTopicSelect.value = preselectedTopicId || "";
+    }
+    elements.quizSetupView.hidden = false;
+    elements.quizActiveView.hidden = true;
+    elements.quizResultsView.hidden = true;
+    elements.quizReconfigBtn.hidden = true;
+    elements.quizStudioSource.hidden = true;
+    openModal("quiz-modal");
+  }
+
+  function renderInteractiveQuestionBody(quiz, container, onAnswered, options = {}) {
+    const qType = quiz.type || "multiple_choice";
+    const allowHints = options.allowHints !== false;
+
+    const topicEl = document.createElement("div");
+    topicEl.className = "quiz-topic";
+    const typeNames = {
+      multiple_choice: "Opción múltiple",
+      true_false: "Verdadero / Falso",
+      matching: "Emparejar conceptos",
+    };
+    topicEl.innerHTML = `${escapeHtml(quiz.topic || "Geografía Urbana")} <span class="quiz-type-pill">${typeNames[qType] || "Pregunta"}</span>`;
+
+    const questionEl = document.createElement("p");
+    questionEl.className = "quiz-question";
+    questionEl.textContent = quiz.question;
+
+    const interactiveArea = document.createElement("div");
+    const hintBox = document.createElement("div");
+    hintBox.className = "hint-box";
+    hintBox.hidden = true;
+    hintBox.textContent = `💡 Pista: ${quiz.hint || "Relaciona la pregunta con los autores y conceptos clave del tema."}`;
+
+    const feedbackEl = document.createElement("div");
+    feedbackEl.className = "quiz-feedback";
+    feedbackEl.hidden = true;
+
+    let answered = false;
+    let hintToggleBtn = null;
+
+    const finalizeAnswer = (isCorrect) => {
+      if (answered) return;
+      answered = true;
+      if (hintToggleBtn) hintToggleBtn.disabled = true;
+
+      state.quizTotal += 1;
+      if (isCorrect) state.quizCorrect += 1;
+      elements.quizScore.textContent = `${state.quizCorrect}/${state.quizTotal}`;
+
+      feedbackEl.innerHTML = `
+        <strong>${isCorrect ? "✓ ¡Correcto!" : "✗ Respuesta incorrecta."}</strong>
+        ${escapeHtml(quiz.explanation || "")}
+        <div class="quiz-footer">
+          <span class="quiz-author">Referencia: ${escapeHtml(quiz.author_ref || "Temario del curso")}</span>
+          <div class="quiz-header-actions">
+            <button type="button" class="text-link-btn ask-tutor-quiz-btn">💬 Preguntar al tutor</button>
+          </div>
+        </div>
+      `;
+      feedbackEl.hidden = false;
+
+      const askBtn = feedbackEl.querySelector(".ask-tutor-quiz-btn");
+      if (askBtn) {
+        askBtn.addEventListener("click", () => {
+          closeModal("quiz-modal");
+          stopQuizTimer();
+          const prompt = `Estaba resolviendo esta pregunta del ${quiz.topic}: "${quiz.question}". ${
+            isCorrect ? "La acerté, pero quiero profundizar más en por qué es así." : "Fallé y necesito que me expliques el concepto paso a paso."
+          }`;
+          sendMessage(prompt, quiz.topic_id || null);
+        });
+      }
+
+      onAnswered(isCorrect, feedbackEl);
+    };
+
+    if (qType === "true_false") {
+      const tfGrid = document.createElement("div");
+      tfGrid.className = "tf-grid";
+      const choices = [
+        { label: "✓ Verdadero", value: true },
+        { label: "✗ Falso", value: false },
+      ];
+      const tfBtns = [];
+      choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option tf-option";
+        btn.textContent = choice.label;
+        btn.addEventListener("click", () => {
+          tfBtns.forEach((b) => { b.disabled = true; });
+          const isCorrect = choice.value === Boolean(quiz.correct_bool);
+          btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+          if (!isCorrect) {
+            const rightBtn = tfBtns[quiz.correct_bool ? 0 : 1];
+            if (rightBtn) rightBtn.classList.add("is-correct");
+          }
+          finalizeAnswer(isCorrect);
+        });
+        tfBtns.push(btn);
+        tfGrid.appendChild(btn);
+      });
+      interactiveArea.appendChild(tfGrid);
+    } else if (qType === "matching") {
+      const pairs = quiz.pairs || [];
+      const rightOptions = quiz.right_options || pairs.map((p) => p.right);
+      let selectedLeftIdx = 0;
+      const assigned = new Map();
+
+      const grid = document.createElement("div");
+      grid.className = "matching-grid";
+      const leftCol = document.createElement("div");
+      leftCol.className = "matching-col";
+      const rightCol = document.createElement("div");
+      rightCol.className = "matching-col";
+
+      const leftBtns = [];
+      const rightBtns = [];
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "primary-action-btn";
+      checkBtn.textContent = "Comprobar emparejamiento";
+      checkBtn.disabled = true;
+
+      const resetPairBtn = document.createElement("button");
+      resetPairBtn.type = "button";
+      resetPairBtn.className = "text-link-btn";
+      resetPairBtn.textContent = "Reiniciar pares";
+
+      const refreshMatchingUI = () => {
+        leftBtns.forEach((b, lIdx) => {
+          b.classList.toggle("is-active", selectedLeftIdx === lIdx);
+          b.classList.toggle("is-paired", assigned.has(lIdx));
+          b.querySelector(".match-badge").textContent = assigned.has(lIdx) ? String(lIdx + 1) : "•";
+        });
+        rightBtns.forEach((b, rIdx) => {
+          let pairedLeft = null;
+          for (const [l, r] of assigned.entries()) {
+            if (r === rIdx) pairedLeft = l;
+          }
+          b.classList.toggle("is-paired", pairedLeft !== null);
+          b.querySelector(".match-badge").textContent = pairedLeft !== null ? String(pairedLeft + 1) : "→";
+        });
+        checkBtn.disabled = assigned.size < pairs.length;
+      };
+
+      pairs.forEach((pair, lIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-item";
+        btn.innerHTML = `<span>${escapeHtml(pair.left)}</span><span class="match-badge">•</span>`;
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          selectedLeftIdx = selectedLeftIdx === lIdx ? null : lIdx;
+          refreshMatchingUI();
+        });
+        leftBtns.push(btn);
+        leftCol.appendChild(btn);
+      });
+
+      rightOptions.forEach((rightText, rIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-item";
+        btn.innerHTML = `<span>${escapeHtml(rightText)}</span><span class="match-badge">→</span>`;
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          if (selectedLeftIdx === null) {
+            const firstUnpaired = pairs.findIndex((_, idx) => !assigned.has(idx));
+            if (firstUnpaired === -1) return;
+            selectedLeftIdx = firstUnpaired;
+          }
+          for (const [l, r] of Array.from(assigned.entries())) {
+            if (r === rIdx) assigned.delete(l);
+          }
+          assigned.set(selectedLeftIdx, rIdx);
+          const nextUnpaired = pairs.findIndex((_, idx) => !assigned.has(idx));
+          selectedLeftIdx = nextUnpaired !== -1 ? nextUnpaired : null;
+          refreshMatchingUI();
+        });
+        rightBtns.push(btn);
+        rightCol.appendChild(btn);
+      });
+
+      resetPairBtn.addEventListener("click", () => {
+        if (answered) return;
+        assigned.clear();
+        selectedLeftIdx = 0;
+        refreshMatchingUI();
+      });
+
+      checkBtn.addEventListener("click", () => {
+        if (answered || assigned.size < pairs.length) return;
+        let allCorrect = true;
+        leftBtns.forEach((b) => { b.disabled = true; });
+        rightBtns.forEach((b) => { b.disabled = true; });
+        checkBtn.disabled = true;
+        resetPairBtn.disabled = true;
+
+        pairs.forEach((pair, lIdx) => {
+          const chosenRightIdx = assigned.get(lIdx);
+          const ok = rightOptions[chosenRightIdx] === pair.right;
+          if (!ok) allCorrect = false;
+          leftBtns[lIdx].classList.add(ok ? "is-correct" : "is-wrong");
+          rightBtns[chosenRightIdx].classList.add(ok ? "is-correct" : "is-wrong");
+        });
+
+        finalizeAnswer(allCorrect);
+      });
+
+      grid.appendChild(leftCol);
+      grid.appendChild(rightCol);
+      interactiveArea.appendChild(grid);
+
+      const actionRow = document.createElement("div");
+      actionRow.className = "quiz-actions-bar";
+      actionRow.appendChild(resetPairBtn);
+      actionRow.appendChild(checkBtn);
+      interactiveArea.appendChild(actionRow);
+      refreshMatchingUI();
+    } else {
+      const optionsEl = document.createElement("div");
+      optionsEl.className = "quiz-options";
+      const optionButtons = [];
+      const letters = ["A", "B", "C", "D"];
+
+      (quiz.options || []).forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option";
+        btn.dataset.optIndex = String(idx);
+        btn.textContent = `${letters[idx] || idx + 1}. ${optText}`;
+        btn.addEventListener("click", () => {
+          optionButtons.forEach((b) => { b.disabled = true; });
+          const isCorrect = idx === quiz.correct_index;
+          btn.classList.add(isCorrect ? "is-correct" : "is-wrong");
+          if (!isCorrect && optionButtons[quiz.correct_index]) {
+            optionButtons[quiz.correct_index].classList.add("is-correct");
+          }
+          finalizeAnswer(isCorrect);
+        });
+        optionButtons.push(btn);
+        optionsEl.appendChild(btn);
+      });
+      interactiveArea.appendChild(optionsEl);
+    }
+
+    const hintRow = document.createElement("div");
+    hintRow.className = "quiz-hint-row";
+    if (allowHints && quiz.hint) {
+      hintToggleBtn = document.createElement("button");
+      hintToggleBtn.type = "button";
+      hintToggleBtn.className = "text-link-btn";
+      hintToggleBtn.textContent = "💡 Pedir pista";
+      hintToggleBtn.addEventListener("click", () => {
+        hintBox.hidden = !hintBox.hidden;
+      });
+      hintRow.appendChild(hintToggleBtn);
+    }
+
+    container.appendChild(topicEl);
+    container.appendChild(questionEl);
+    container.appendChild(interactiveArea);
+    if (hintRow.children.length > 0) container.appendChild(hintRow);
+    container.appendChild(hintBox);
+    container.appendChild(feedbackEl);
+  }
+
+  function renderQuizStudioQuestion() {
+    const total = quizStudio.questions.length;
+    const idx = quizStudio.currentIndex;
+    const quiz = quizStudio.questions[idx];
+    quizStudio.awaitingNext = false;
+
+    elements.quizProgressText.textContent = `Pregunta ${idx + 1} de ${total}`;
+    elements.quizProgressFill.style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+    elements.quizStreakChip.textContent = `🔥 Racha: ${quizStudio.streak}`;
+    elements.quizCorrectChip.textContent = `✓ ${quizStudio.correctCount}`;
+
+    elements.quizStage.innerHTML = "";
+    renderInteractiveQuestionBody(
+      quiz,
+      elements.quizStage,
+      (isCorrect, feedbackEl) => {
+        quizStudio.awaitingNext = true;
+        if (isCorrect) {
+          quizStudio.correctCount += 1;
+          quizStudio.streak += 1;
+          quizStudio.bestStreak = Math.max(quizStudio.bestStreak, quizStudio.streak);
+        } else {
+          quizStudio.streak = 0;
+        }
+        quizStudio.results.push({ quiz, isCorrect });
+
+        elements.quizStreakChip.textContent = `🔥 Racha: ${quizStudio.streak}`;
+        elements.quizCorrectChip.textContent = `✓ ${quizStudio.correctCount}`;
+
+        const footerActions = feedbackEl.querySelector(".quiz-header-actions");
+        if (footerActions) {
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "primary-action-btn next-studio-btn";
+          nextBtn.textContent = idx + 1 < total ? "Siguiente →" : "Ver diagnóstico →";
+          nextBtn.addEventListener("click", () => {
+            if (idx + 1 < total) {
+              quizStudio.currentIndex += 1;
+              renderQuizStudioQuestion();
+            } else {
+              renderQuizStudioResults();
+            }
+          });
+          footerActions.appendChild(nextBtn);
+        }
+      },
+      { allowHints: quizStudio.hintsEnabled }
+    );
+  }
+
+  function renderQuizStudioResults() {
+    stopQuizTimer();
+    const total = quizStudio.results.length;
+    const correct = quizStudio.correctCount;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const elapsed = formatDuration(Date.now() - quizStudio.startTimeMs);
+
+    let verdict = "Buen comienzo, sigue practicando";
+    if (pct >= 85) verdict = "¡Dominio sobresaliente del temario!";
+    else if (pct >= 65) verdict = "¡Buen desempeño universitario!";
+
+    const byTopic = new Map();
+    quizStudio.results.forEach(({ quiz, isCorrect }) => {
+      const key = quiz.topic || "General";
+      const entry = byTopic.get(key) || { topic: key, topicId: quiz.topic_id || null, ok: 0, total: 0 };
+      entry.total += 1;
+      if (isCorrect) entry.ok += 1;
+      byTopic.set(key, entry);
+    });
+
+    let weakestTopic = null;
+    let weakestPct = 101;
+    const breakdownHtml = Array.from(byTopic.values())
+      .map((stat) => {
+        const tPct = Math.round((stat.ok / stat.total) * 100);
+        if (tPct < weakestPct) {
+          weakestPct = tPct;
+          weakestTopic = stat;
+        }
+        return `
+          <div class="topic-stat-row">
+            <span>${escapeHtml(stat.topic)}</span>
+            <strong>${stat.ok}/${stat.total} (${tPct}%)</strong>
+            <div class="topic-stat-bar"><div class="topic-stat-fill" style="width:${tPct}%"></div></div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const reviewHtml = quizStudio.results
+      .map(
+        ({ quiz, isCorrect }, i) => `
+        <div class="review-item ${isCorrect ? "" : "is-wrong"}">
+          <div class="review-item-head">
+            <span>${isCorrect ? "✓" : "✗"} Pregunta ${i + 1} · ${escapeHtml(quiz.topic || "")}</span>
+            <button type="button" class="text-link-btn review-ask-btn" data-idx="${i}">💬 Repasar</button>
+          </div>
+          <div>${escapeHtml(quiz.question)}</div>
+        </div>
+      `
+      )
+      .join("");
+
+    const failedQuestions = quizStudio.results.filter((r) => !r.isCorrect).map((r) => r.quiz);
+
+    elements.quizActiveView.hidden = true;
+    elements.quizResultsView.hidden = false;
+    elements.quizResultsView.innerHTML = `
+      <div class="quiz-results-hero">
+        <div class="score-circle">${pct}%</div>
+        <div>
+          <h4>${verdict}</h4>
+          <p>${correct} de ${total} aciertos · Mejor racha: 🔥 ${quizStudio.bestStreak} · Tiempo: ⏱ ${elapsed}</p>
+        </div>
+      </div>
+
+      <h4 class="section-label" style="color: var(--text-muted); margin-left:0;">Desglose por tema</h4>
+      <div class="topic-breakdown">${breakdownHtml}</div>
+
+      <h4 class="section-label" style="color: var(--text-muted); margin-left:0;">Revisión de preguntas</h4>
+      <div class="review-list">${reviewHtml}</div>
+
+      <div class="modal-actions">
+        ${failedQuestions.length > 0 ? `<button type="button" class="secondary-action-btn" id="retry-failed-btn">🔁 Reintentar falladas (${failedQuestions.length})</button>` : ""}
+        ${weakestTopic && weakestPct < 100 ? `<button type="button" class="secondary-action-btn" id="tutor-weakest-btn">💬 Reforzar ${escapeHtml(weakestTopic.topic.split(":")[0])}</button>` : ""}
+        <button type="button" class="primary-action-btn" id="new-studio-quiz-btn">✨ Nuevo Mini-Test</button>
+      </div>
+    `;
+
+    elements.quizResultsView.querySelectorAll(".review-ask-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = quizStudio.results[Number(btn.dataset.idx)];
+        if (!item) return;
+        closeModal("quiz-modal");
+        sendMessage(
+          `Explícame en detalle esta pregunta de examen (${item.quiz.topic}): "${item.quiz.question}"`,
+          item.quiz.topic_id || null
+        );
+      });
+    });
+
+    const retryBtn = document.getElementById("retry-failed-btn");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        beginQuizWithQuestions(failedQuestions, "Repaso de errores");
+      });
+    }
+
+    const weakBtn = document.getElementById("tutor-weakest-btn");
+    if (weakBtn && weakestTopic) {
+      weakBtn.addEventListener("click", () => {
+        closeModal("quiz-modal");
+        sendMessage(
+          `Tuve dudas en el mini-test sobre "${weakestTopic.topic}". Hazme un resumen claro con ejemplos clave para reforzar este tema.`,
+          weakestTopic.topicId || null
+        );
+      });
+    }
+
+    const newBtn = document.getElementById("new-studio-quiz-btn");
+    if (newBtn) {
+      newBtn.addEventListener("click", () => showQuizSetup());
+    }
+  }
+
+  function beginQuizWithQuestions(questions, sourceLabel = "Banco Universitario") {
+    quizStudio.questions = questions;
+    quizStudio.currentIndex = 0;
+    quizStudio.results = [];
+    quizStudio.streak = 0;
+    quizStudio.bestStreak = 0;
+    quizStudio.correctCount = 0;
+
+    elements.quizSetupView.hidden = true;
+    elements.quizResultsView.hidden = true;
+    elements.quizActiveView.hidden = false;
+    elements.quizReconfigBtn.hidden = false;
+    elements.quizStudioSource.textContent = sourceLabel;
+    elements.quizStudioSource.hidden = false;
+
+    openModal("quiz-modal");
+    startQuizTimer();
+    renderQuizStudioQuestion();
+  }
+
+  async function launchInteractiveQuizSession({ topicId = null, count = 5, onlyMultipleChoice = false } = {}) {
+    elements.startQuizSessionBtn.disabled = true;
+    elements.startQuizSessionBtn.textContent = "Preparando preguntas...";
+    try {
+      const data = await gemini.generateQuizSession({
+        topicId: topicId || null,
+        count,
+        onlyMultipleChoice,
+        sessionState: state.sessionState,
+        userApiKey: getSessionApiKey(),
+        forceOffline: state.forceOffline,
+      });
+      if (data && Array.isArray(data.questions) && data.questions.length > 0) {
+        const label = data.source === "gemini+bank" ? "Gemini 4 Hydrogen + Banco" : "Banco Universitario";
+        beginQuizWithQuestions(data.questions, label);
+      }
+    } finally {
+      elements.startQuizSessionBtn.disabled = false;
+      elements.startQuizSessionBtn.textContent = "🚀 Comenzar Mini-Test";
+    }
+  }
+
+  async function sendMessage(text, unitHint = null) {
+    const clean = text.trim();
+    if (!clean || state.isBusy) return;
+
+    if (unitHint) {
+      state.selectedUnitId = unitHint;
+      state.expandedUnitId = unitHint;
+      renderUnits();
+    }
+
+    state.isBusy = true;
+    elements.sendBtn.disabled = true;
+    elements.chatInput.value = "";
+    elements.chatInput.style.height = "auto";
+    appendUserMessage(clean);
+    appendTypingIndicator();
+
+    try {
+      const data = await gemini.generateChatResponse({
+        message: clean,
+        sessionState: state.sessionState,
+        userApiKey: getSessionApiKey(),
+        forceOffline: state.forceOffline,
+        unitHint: unitHint || state.selectedUnitId || null,
+      });
+      removeTypingIndicator();
+      if (data.unit_id) {
+        state.selectedUnitId = data.unit_id;
+        state.expandedUnitId = data.unit_id;
+        renderUnits();
+      }
+      appendAssistantMessage(data);
+    } catch (_) {
+      removeTypingIndicator();
+      appendAssistantMessage({
+        reply: "Ocurrió un error inesperado al procesar la consulta.",
+        mode: "offline",
+        model: "Motor Local",
+      });
+    } finally {
+      state.isBusy = false;
+      elements.sendBtn.disabled = false;
+      elements.chatInput.focus();
+    }
+  }
+
+  function renderUnits() {
+    elements.unitsList.innerHTML = "";
+    for (const unit of state.units) {
+      const isExpanded = state.expandedUnitId === unit.id;
+      const group = document.createElement("div");
+      group.className = `unit-group${isExpanded ? " is-expanded" : ""}`;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "unit-card";
+      if (state.selectedUnitId === unit.id) {
+        btn.classList.add("is-selected");
+      }
+      btn.innerHTML = `
+        <div class="unit-header-row">
+          <span class="unit-title">${escapeHtml(unit.title)}</span>
+          <span class="unit-chevron" aria-hidden="true">▸</span>
+        </div>
+        <span class="unit-desc">${escapeHtml(unit.description)}</span>
+      `;
+      btn.addEventListener("click", () => {
+        state.expandedUnitId = isExpanded ? null : unit.id;
+        state.selectedUnitId = unit.id;
+        renderUnits();
+      });
+
+      const drawer = document.createElement("div");
+      drawer.className = "subtopics-drawer";
+      drawer.hidden = !isExpanded;
+
+      if (Array.isArray(unit.subtopics)) {
+        for (const sub of unit.subtopics) {
+          const subBtn = document.createElement("button");
+          subBtn.type = "button";
+          subBtn.className = "subtopic-btn";
+          subBtn.textContent = sub.title;
+          subBtn.addEventListener("click", () => {
+            toggleSidebar(false);
+            sendMessage(sub.prompt, unit.id);
+          });
+          drawer.appendChild(subBtn);
+        }
+      }
+
+      const quickActions = document.createElement("div");
+      quickActions.className = "unit-quick-actions";
+
+      const fullBtn = document.createElement("button");
+      fullBtn.type = "button";
+      fullBtn.className = "unit-mini-btn";
+      fullBtn.textContent = "Tema completo";
+      fullBtn.addEventListener("click", () => {
+        toggleSidebar(false);
+        sendMessage(unit.starter_prompt, unit.id);
+      });
+
+      const testBtn = document.createElement("button");
+      testBtn.type = "button";
+      testBtn.className = "unit-mini-btn";
+      testBtn.textContent = "Mini-test";
+      testBtn.addEventListener("click", () => {
+        state.selectedUnitId = unit.id;
+        renderUnits();
+        toggleSidebar(false);
+        populateQuizTopicSelect();
+        elements.quizTopicSelect.value = unit.id;
+        launchInteractiveQuizSession({
+          topicId: unit.id,
+          count: quizStudio.count,
+          onlyMultipleChoice: quizStudio.onlyMultipleChoice,
+        });
+      });
+
+      quickActions.appendChild(fullBtn);
+      quickActions.appendChild(testBtn);
+      drawer.appendChild(quickActions);
+
+      group.appendChild(btn);
+      group.appendChild(drawer);
+      elements.unitsList.appendChild(group);
+    }
+  }
+
+  function renderGlossary(filter = "") {
+    const q = filter.trim().toLowerCase();
+    const items = state.glossary.filter(
+      (item) =>
+        !q ||
+        item.term.toLowerCase().includes(q) ||
+        item.author.toLowerCase().includes(q) ||
+        item.definition.toLowerCase().includes(q)
+    );
+    elements.glossaryList.innerHTML = "";
+    if (items.length === 0) {
+      elements.glossaryList.innerHTML = `<p class="field-help">No se encontraron términos para "${escapeHtml(filter)}".</p>`;
+      return;
+    }
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "glossary-item";
+      card.innerHTML = `
+        <h4>${escapeHtml(item.term)}</h4>
+        <div class="glossary-author">${escapeHtml(item.author)}</div>
+        <p>${escapeHtml(item.definition)}</p>
+      `;
+      elements.glossaryList.appendChild(card);
+    }
+  }
+
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.hidden = false;
+  }
+
+  function closeModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) modal.hidden = true;
+    if (id === "quiz-modal") stopQuizTimer();
+  }
+
+  function resetConversation() {
+    elements.messagesList.innerHTML = "";
+    elements.welcomeCard.hidden = false;
+    state.selectedUnitId = null;
+    state.sessionState = {
+      previousInteractionId: null,
+      lastUnitId: null,
+      seenQuizIds: [],
+    };
+    renderUnits();
+  }
+
+  function init() {
+    renderUnits();
+    populateQuizTopicSelect();
+    renderGlossary();
+    updateModeIndicator();
+
+    // Registrar Service Worker únicamente cuando se sirve por HTTP/HTTPS (PWA instalable)
+    if (
+      "serviceWorker" in navigator &&
+      (window.location.protocol === "https:" ||
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  }
+
+  elements.composerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendMessage(elements.chatInput.value);
+  });
+
+  elements.chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(elements.chatInput.value);
+    }
+  });
+
+  elements.chatInput.addEventListener("input", () => {
+    elements.chatInput.style.height = "auto";
+    elements.chatInput.style.height = `${Math.min(elements.chatInput.scrollHeight, 140)}px`;
+  });
+
+  document.querySelectorAll(".starter-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (chip.dataset.prompt) {
+        sendMessage(chip.dataset.prompt, chip.dataset.unitId || null);
+      }
+    });
+  });
+
+  const welcomeQuizBtn = document.getElementById("welcome-quiz-btn");
+  if (welcomeQuizBtn) {
+    welcomeQuizBtn.addEventListener("click", () => showQuizSetup(state.selectedUnitId));
+  }
+
+  elements.newChatBtn.addEventListener("click", () => {
+    resetConversation();
+    toggleSidebar(false);
+  });
+
+  elements.quizBtn.addEventListener("click", () => {
+    toggleSidebar(false);
+    showQuizSetup(state.selectedUnitId);
+  });
+
+  const scorePillEl = document.getElementById("score-pill");
+  if (scorePillEl) {
+    scorePillEl.addEventListener("click", () => showQuizSetup(state.selectedUnitId));
+  }
+
+  if (elements.quizCountGroup) {
+    elements.quizCountGroup.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        elements.quizCountGroup.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        quizStudio.count = Number(btn.dataset.count) || 5;
+      });
+    });
+  }
+
+  if (elements.quizFormatGroup) {
+    elements.quizFormatGroup.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        elements.quizFormatGroup.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        quizStudio.onlyMultipleChoice = btn.dataset.onlyMc === "true";
+      });
+    });
+  }
+
+  if (elements.startQuizSessionBtn) {
+    elements.startQuizSessionBtn.addEventListener("click", () => {
+      quizStudio.hintsEnabled = Boolean(elements.quizHintsCheckbox && elements.quizHintsCheckbox.checked);
+      launchInteractiveQuizSession({
+        topicId: elements.quizTopicSelect.value || null,
+        count: quizStudio.count,
+        onlyMultipleChoice: quizStudio.onlyMultipleChoice,
+      });
+    });
+  }
+
+  if (elements.quizReconfigBtn) {
+    elements.quizReconfigBtn.addEventListener("click", () => showQuizSetup());
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (elements.quizModal.hidden || elements.quizActiveView.hidden) return;
+    if (e.key === "Enter" && quizStudio.awaitingNext) {
+      e.preventDefault();
+      const nextBtn = elements.quizStage.querySelector(".next-studio-btn");
+      if (nextBtn) nextBtn.click();
+      return;
+    }
+    const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+    const idx = keyMap[e.key.toLowerCase()];
+    if (idx !== undefined) {
+      const opt = elements.quizStage.querySelector(`.quiz-option[data-opt-index="${idx}"]`);
+      if (opt && !opt.disabled) opt.click();
+    }
+  });
+
+  elements.glossaryBtn.addEventListener("click", () => {
+    toggleSidebar(false);
+    renderGlossary(elements.glossarySearch.value);
+    openModal("glossary-modal");
+  });
+
+  elements.glossarySearch.addEventListener("input", (e) => {
+    renderGlossary(e.target.value);
+  });
+
+  elements.openSettingsBtn.addEventListener("click", () => {
+    toggleSidebar(false);
+    elements.apiKeyInput.value = getSessionApiKey();
+    elements.forceOfflineCheckbox.checked = state.forceOffline;
+    openModal("settings-modal");
+  });
+
+  elements.modePill.addEventListener("click", () => {
+    elements.apiKeyInput.value = getSessionApiKey();
+    elements.forceOfflineCheckbox.checked = state.forceOffline;
+    openModal("settings-modal");
+  });
+
+  elements.saveSettingsBtn.addEventListener("click", () => {
+    const key = elements.apiKeyInput.value.trim();
+    if (key) {
+      safeSetStorage("geourbana_api_key", key);
+    } else {
+      safeRemoveStorage("geourbana_api_key");
+    }
+    state.forceOffline = elements.forceOfflineCheckbox.checked;
+    updateModeIndicator();
+    closeModal("settings-modal");
+  });
+
+  elements.clearKeyBtn.addEventListener("click", () => {
+    elements.apiKeyInput.value = "";
+    safeRemoveStorage("geourbana_api_key");
+    updateModeIndicator();
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+  });
+
+  document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) {
+        overlay.hidden = true;
+        if (overlay.id === "quiz-modal") stopQuizTimer();
+      }
+    });
+  });
+
+  elements.openSidebarBtn.addEventListener("click", () => toggleSidebar(true));
+  elements.closeSidebarBtn.addEventListener("click", () => toggleSidebar(false));
+  elements.sidebarBackdrop.addEventListener("click", () => toggleSidebar(false));
+
+  init();
+})();
+
+  </script>
+</body>
+</html>

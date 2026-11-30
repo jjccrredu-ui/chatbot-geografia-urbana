@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoUrbana · Tutor Universitario de Geografía Urbana</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Temario y herramientas">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+          </div>
+          <div>
+            <h1>GeoUrbana</h1>
+            <p>Tutor Universitario</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="close-sidebar-btn" aria-label="Cerrar menú">✕</button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="primary-action-btn" id="new-chat-btn">
+          <span>＋ Nueva conversación</span>
+        </button>
+        <div class="tool-btn-row">
+          <button type="button" class="secondary-action-btn" id="quiz-btn">
+            <span>📝 Mini-test</span>
+          </button>
+          <button type="button" class="secondary-action-btn" id="glossary-btn">
+            <span>📖 Glosario</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="units-section">
+        <h2 class="section-label">Programa de la Asignatura</h2>
+        <nav class="units-list" id="units-list" aria-label="Unidades temáticas"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="settings-trigger" id="open-settings-btn">
+          <span>⚙️ Configurar Gemini / Modo</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <main class="chat-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="open-sidebar-btn" aria-label="Abrir temario">☰</button>
+          <div>
+            <h2 class="course-title">Geografía Urbana · Nivel Universitario</h2>
+            <p class="course-subtitle">Teoría espacial, morfología, economía política urbana y métodos</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="score-pill" id="score-pill" title="Puntuación en mini-cuestionarios">
+            Test: <strong id="quiz-score">0/0</strong>
+          </div>
+          <button type="button" class="mode-pill" id="mode-pill" title="Estado del motor de respuesta">
+            <span class="status-dot"></span>
+            <span id="mode-label">Cargando...</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="messages-viewport" id="messages-viewport" aria-live="polite">
+        <div class="welcome-card" id="welcome-card">
+          <div class="welcome-badge">Programa Oficial · Temas 1 al 8</div>
+          <h3>Tutor Universitario de Geografía Urbana</h3>
+          <p>
+            Explora cada tema y subtema del programa en la barra lateral, solicita desarrollos teóricos, análisis de casos en Venezuela y América Latina, o evalúa tus conocimientos con mini-cuestionarios por tema.
+          </p>
+          <div class="starter-grid" id="starter-grid">
+            <button type="button" class="starter-chip" data-unit-id="tema-2" data-prompt="Describe las tipologías principales del plano urbano (ortogonal o en damero, radiocéntrico, irregular, lineal y mixto) con ejemplos.">
+              <strong>Tema 2 · El Sistema Urbano</strong>
+              <span>Morfología y tipologías del plano urbano</span>
+            </button>
+            <button type="button" class="starter-chip" data-unit-id="tema-3" data-prompt="¿Cómo se determina cuantitativamente la función urbana? Explica la teoría de la base económica y los índices de especialización.">
+              <strong>Tema 3 · La Función Urbana</strong>
+              <span>Base económica, PEA y clasificación funcional</span>
+            </button>
+            <button type="button" class="starter-chip" data-unit-id="tema-7" data-prompt="Detalla los instrumentos de planificación urbana en Venezuela: POU, PDUL, esquemas de ordenamiento sumario y su marco legal (LOOT y LOOU).">
+              <strong>Tema 7 · Ordenación y Políticas</strong>
+              <span>LOOT, LOOU, POU, PDUL y políticas en Venezuela</span>
+            </button>
+            <button type="button" class="starter-chip" data-unit-id="tema-8" data-prompt="Realiza un análisis comparativo entre ciudad compacta versus ciudad dispersa y explica la geografía de la percepción de Kevin Lynch.">
+              <strong>Tema 8 · Sostenibilidad y Percepción</strong>
+              <span>Ciudad compacta vs. dispersa y mapas mentales</span>
+            </button>
+          </div>
+          <div class="welcome-syllabus-bar">
+            <span>También puedes empezar por un mini-test:</span>
+            <button type="button" class="followup-btn" id="welcome-quiz-btn">📝 Responder pregunta de examen</button>
+          </div>
+        </div>
+
+        <div class="messages-list" id="messages-list"></div>
+      </section>
+
+      <footer class="composer-bar">
+        <form class="composer-form" id="composer-form">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Escribe una duda teórica, compara autores o pide un caso de estudio..."
+            aria-label="Mensaje para el tutor de Geografía Urbana"
+          ></textarea>
+          <button type="submit" class="send-btn" id="send-btn" aria-label="Enviar mensaje">
+            <span>Enviar</span>
+          </button>
+        </form>
+        <p class="composer-hint">
+          <kbd>Enter</kbd> para enviar · <kbd>Shift + Enter</kbd> nueva línea · Contrasta siempre los datos empíricos con fuentes censales o cartográficas.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal de Mini-Test Interactivo -->
+  <div class="modal-overlay" id="quiz-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-card modal-wide quiz-studio-card">
+      <div class="modal-header">
+        <div class="quiz-modal-title-wrap">
+          <h3 id="quiz-modal-title">Mini-Test Interactivo de Geografía Urbana</h3>
+          <span class="quiz-source-badge" id="quiz-studio-source" hidden>Banco universitario</span>
+        </div>
+        <div class="quiz-header-actions">
+          <button type="button" class="text-link-btn" id="quiz-reconfig-btn" hidden>⚙ Configurar</button>
+          <button type="button" class="icon-btn" data-close-modal="quiz-modal" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="quiz-studio-body">
+        <!-- Pantalla 1: Configuración -->
+        <div id="quiz-setup-view" class="quiz-setup-view">
+          <p class="settings-desc">
+            Configura tu práctica interactiva con preguntas de opción múltiple, verdadero/falso y emparejamiento de conceptos.
+          </p>
+
+          <label class="field-label" for="quiz-topic-select">Alcance del cuestionario</label>
+          <select id="quiz-topic-select" class="modal-input">
+            <option value="">Todo el programa (Temas 1 al 8)</option>
+          </select>
+
+          <div class="quiz-setup-row">
+            <div>
+              <span class="field-label">Número de preguntas</span>
+              <div class="segmented-group" id="quiz-count-group">
+                <button type="button" class="seg-btn" data-count="3">3 (Rápido)</button>
+                <button type="button" class="seg-btn is-active" data-count="5">5 (Estándar)</button>
+                <button type="button" class="seg-btn" data-count="8">8 (Completo)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Formato de preguntas</span>
+              <div class="segmented-group" id="quiz-format-group">
+                <button type="button" class="seg-btn is-active" data-only-mc="false">Mixto interactivo</button>
+                <button type="button" class="seg-btn" data-only-mc="true">Solo opción múltiple</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="quiz-hints-checkbox" checked />
+            <span>Habilitar botón de pistas conceptuales (Modo Práctica)</span>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="primary-action-btn" id="start-quiz-session-btn">🚀 Comenzar Mini-Test</button>
+          </div>
+        </div>
+
+        <!-- Pantalla 2: Pregunta activa -->
+        <div id="quiz-active-view" hidden>
+          <div class="quiz-hud">
+            <div class="quiz-hud-stats">
+              <span id="quiz-progress-text">Pregunta 1 de 5</span>
+              <span class="hud-chip" id="quiz-streak-chip" title="Racha actual">🔥 Racha: 0</span>
+              <span class="hud-chip" id="quiz-correct-chip" title="Aciertos">✓ 0</span>
+              <span class="hud-chip" id="quiz-timer-chip" title="Tiempo transcurrido">⏱ 00:00</span>
+            </div>
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="quiz-stage" id="quiz-stage"></div>
+        </div>
+
+        <!-- Pantalla 3: Resultados y diagnóstico -->
+        <div id="quiz-results-view" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Glosario -->
+  <div class="modal-overlay" id="glossary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="glossary-title">Glosario Crítico de Geografía Urbana</h3>
+        <button type="button" class="icon-btn" data-close-modal="glossary-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input
+          type="search"
+          id="glossary-search"
+          class="modal-search"
+          placeholder="Buscar concepto o autor (ej. Lefebvre, rent gap, Christaller...)"
+        />
+        <div class="glossary-list" id="glossary-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Configuración -->
+  <div class="modal-overlay" id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settings-title">Configuración del Motor Académico</h3>
+        <button type="button" class="icon-btn" data-close-modal="settings-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="settings-desc" id="server-status-info">Comprobando estado del servidor...</p>
+
+        <label class="field-label" for="api-key-input">Clave API de Gemini opcional (solo sesión actual del navegador)</label>
+        <input
+          type="password"
+          id="api-key-input"
+          class="modal-input"
+          placeholder="AIza... (déjalo vacío si ya está en GEMINI_API_KEY)"
+          autocomplete="off"
+        />
+        <p class="field-help">No se guarda en disco ni en localStorage; desaparece al cerrar la pestaña.</p>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="force-offline-checkbox" />
+          <span>Forzar Modo Académico Offline (útil para aulas sin internet o demostraciones)</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-action-btn" id="clear-key-btn">Limpiar clave</button>
+          <button type="button" class="primary-action-btn" id="save-settings-btn">Guardar ajustes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
