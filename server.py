@@ -237,7 +237,7 @@ def create_server(host: str = "0.0.0.0", port: int = int (os.environ.get ("port"
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Servidor del chatbot universitario GeoUrbana")
-    parser.add_argument("--host", default="127.0.0.1", help="Dirección IP de escucha (por defecto 127.0.0.1)")
+    parser.add_argument("--host", default="0.0.0.0", help="Dirección IP de escucha (por defecto 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Puerto HTTP (por defecto 8000)")
     args = parser.parse_args()
 
